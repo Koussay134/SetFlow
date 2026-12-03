@@ -1323,7 +1323,8 @@
     let state = loadState();
     let activeTab = "workout";
     let timerInterval = null;
-    let timerRemaining = 0;
+let timerEndTime = 0;
+let audioCtx = null;
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1734,6 +1735,17 @@
       }
     }
 
+    function unlockAudio() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
     function formatTime(sec) {
       const m = Math.floor(sec / 60);
       const s = sec % 60;
@@ -1742,55 +1754,81 @@
 
     function playBeep() {
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = 880;
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.35);
+        unlockAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        [0, 0.22].forEach(offset => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, now + offset);
+          gain.gain.setValueAtTime(0.22, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.18);
+        });
       } catch (e) {}
       if (navigator.vibrate) navigator.vibrate([180, 80, 180]);
     }
 
+    function updateTimerDisplay() {
+      if (!timerEndTime) return;
+      const remaining = Math.ceil((timerEndTime - Date.now()) / 1000);
+      const island = document.getElementById("timerIsland");
+
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerEndTime = 0;
+        document.getElementById("timerClock").textContent = "00:00";
+        document.getElementById("timerLabel").textContent = "Pronto!";
+        island.classList.add("finished");
+        playBeep();
+      } else {
+        document.getElementById("timerClock").textContent = formatTime(remaining);
+      }
+    }
+
     function startTimer(seconds, label) {
+      unlockAudio();
       clearInterval(timerInterval);
-      timerRemaining = seconds;
+      timerEndTime = Date.now() + seconds * 1000;
+
       const island = document.getElementById("timerIsland");
       island.classList.remove("finished");
       island.classList.add("visible");
       document.getElementById("timerLabel").textContent = label;
-      document.getElementById("timerClock").textContent = formatTime(timerRemaining);
+      document.getElementById("timerClock").textContent = formatTime(seconds);
 
-      timerInterval = setInterval(() => {
-        timerRemaining--;
-        if (timerRemaining <= 0) {
-          clearInterval(timerInterval);
-          timerRemaining = 0;
-          document.getElementById("timerClock").textContent = "00:00";
-          document.getElementById("timerLabel").textContent = "Pronto!";
-          island.classList.add("finished");
-          playBeep();
-        } else {
-          document.getElementById("timerClock").textContent = formatTime(timerRemaining);
-        }
-      }, 1000);
+      timerInterval = setInterval(updateTimerDisplay, 250);
     }
 
     function addTimerSeconds(extra) {
-      timerRemaining += extra;
+      unlockAudio();
+      if (!timerEndTime) {
+        timerEndTime = Date.now() + extra * 1000;
+        if (!timerInterval) timerInterval = setInterval(updateTimerDisplay, 250);
+      } else {
+        timerEndTime += extra * 1000;
+      }
       document.getElementById("timerIsland").classList.remove("finished");
-      document.getElementById("timerClock").textContent = formatTime(timerRemaining);
+      updateTimerDisplay();
     }
 
     function stopTimer() {
       clearInterval(timerInterval);
+      timerInterval = null;
+      timerEndTime = 0;
       document.getElementById("timerIsland").classList.remove("visible", "finished");
     }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && timerEndTime) {
+        updateTimerDisplay();
+      }
+    });
 
     function exportData() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
