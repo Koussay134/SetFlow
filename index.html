@@ -31,7 +31,7 @@
       --radius-md: 14px;
       --radius-sm: 10px;
       --safe-top: env(safe-area-inset-top, 16px);
-      --safe-bottom: env(safe-area-inset-bottom, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
     }
 
     * {
@@ -55,7 +55,7 @@
     }
 
     body {
-      padding-bottom: calc(155px + var(--safe-bottom));
+      padding-bottom: calc(165px + var(--safe-bottom));
     }
 
     /* HEADER STILE iOS LARGE TITLE + GLASS */
@@ -469,42 +469,47 @@
       cursor: pointer;
     }
 
-    /* DYNAMIC ISLAND TIMER */
+    /* DYNAMIC ISLAND TIMER - POSIZIONATO BEN SOPRA LA TAB BAR */
     .timer-island {
       position: fixed;
       left: 50%;
-      bottom: calc(92px + var(--safe-bottom));
-      transform: translateX(-50%) translateY(150%);
+      bottom: calc(88px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(200px);
+      opacity: 0;
+      pointer-events: none;
       width: calc(100% - 32px);
       max-width: 440px;
-      background: rgba(28, 28, 30, 0.94);
+      background: rgba(28, 28, 30, 0.96);
       backdrop-filter: saturate(180%) blur(24px);
       -webkit-backdrop-filter: saturate(180%) blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 999px;
       padding: 8px 12px 8px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.75);
       z-index: 60;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
 
     .timer-island.visible {
       transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .timer-island.finished {
       border-color: var(--green);
-      background: rgba(24, 46, 30, 0.95);
+      background: rgba(24, 46, 30, 0.96);
     }
 
     .timer-left {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .timer-clock {
@@ -523,7 +528,7 @@
       font-size: 12px;
       color: var(--text-sec);
       font-weight: 600;
-      max-width: 130px;
+      max-width: 140px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -533,6 +538,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .t-btn {
@@ -548,22 +554,22 @@
     }
 
     .t-btn.close {
-      background: rgba(255, 55, 95, 0.2);
+      background: rgba(255, 55, 95, 0.22);
       color: var(--pink);
     }
 
-    /* BOTTOM TAB BAR iOS */
+    /* BOTTOM TAB BAR iOS SEMPRE VISIBILE IN PRIMO PIANO */
     .tab-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 70;
-      background: rgba(18, 18, 20, 0.94);
+      z-index: 75;
+      background: rgba(18, 18, 20, 0.95);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-top: 0.5px solid var(--border);
-      padding: 10px 12px calc(10px + var(--safe-bottom));
+      padding: 9px 12px calc(9px + var(--safe-bottom));
       display: flex;
       justify-content: space-around;
       align-items: center;
@@ -571,6 +577,7 @@
 
     .tab-item {
       flex: 1;
+      min-width: 0;
       border: none;
       background: transparent;
       color: var(--text-sec);
@@ -584,6 +591,21 @@
       font-weight: 600;
       cursor: pointer;
       padding: 2px 0;
+    }
+
+    .tab-item svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .tab-item.active {
+      color: var(--accent);
     }
 
     /* WARMUP & SETTINGS VIEWS */
@@ -1430,7 +1452,6 @@
       const wasDone = sets[setIdx].done;
       sets[setIdx].done = !wasDone;
 
-      // Se completo il Top Set, aggiorno automaticamente il suggerimento Back-off se non ancora fatto
       if (!wasDone && ex.mode === "topset" && setIdx === 0 && sets[1] && !sets[1].done) {
         const drop = ex.backoffDrop || 0.135;
         sets[1].kg = roundTo2_5(sets[0].kg * (1 - drop));
@@ -1462,7 +1483,6 @@
           if (state.history[ex.id].length > 20) state.history[ex.id].pop();
           savedCount++;
         }
-        // Reset spunte per la prossima seduta mantenendo i nuovi carichi
         delete state.draft[ex.id];
       });
 
@@ -1489,7 +1509,6 @@
         const last = getLastLog(ex.id);
         const allDone = sets.length > 0 && sets.every(s => s.done);
 
-        // Controllo progressione Top Set (se ultima volta >= 8 rep)
         let showUpgradeBadge = false;
         if (ex.mode === "topset" && last && last.sets[0] && last.sets[0].reps >= 8 && sets[0].kg <= last.sets[0].kg) {
           showUpgradeBadge = true;
@@ -1715,7 +1734,6 @@
       }
     }
 
-    /* TIMER RECUPERO */
     function formatTime(sec) {
       const m = Math.floor(sec / 60);
       const s = sec % 60;
@@ -1774,7 +1792,6 @@
       document.getElementById("timerIsland").classList.remove("visible", "finished");
     }
 
-    /* EXPORT / IMPORT / RESET */
     function exportData() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1824,7 +1841,6 @@
       if (activeTab === "settings") renderSettings();
     }
 
-    // Avvio iniziale
     selectDay(state.selectedDay || 0);
   </script>
 </body>
