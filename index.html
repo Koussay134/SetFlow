@@ -26,6 +26,8 @@
       --orange-soft: rgba(255, 159, 10, 0.16);
       --pink: #FF375F;
       --pink-soft: rgba(255, 55, 95, 0.16);
+      --gold: #FFD60A;
+      --gold-soft: rgba(255, 214, 10, 0.18);
       --purple: #BF5AF2;
       --radius-lg: 20px;
       --radius-md: 14px;
@@ -301,6 +303,14 @@
       cursor: pointer;
     }
 
+    .badge-pr {
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
     .ex-note {
       font-size: 12.5px;
       color: var(--text-sec);
@@ -334,11 +344,18 @@
       border-color: rgba(48, 209, 88, 0.35);
     }
 
+    .set-row.pr-hit {
+      border-color: rgba(255, 214, 10, 0.55);
+      box-shadow: 0 0 0 1px rgba(255, 214, 10, 0.15);
+    }
+
     .set-top-line {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       font-size: 12px;
+      flex-wrap: wrap;
     }
 
     .set-label {
@@ -392,6 +409,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       transition: transform 0.08s ease, background 0.15s ease;
     }
 
@@ -403,6 +421,8 @@
     .step-val {
       text-align: center;
       line-height: 1.1;
+      flex: 1;
+      min-width: 0;
     }
 
     .step-val strong {
@@ -412,11 +432,44 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .kg-input {
+      width: 100%;
+      max-width: 56px;
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px dashed rgba(255, 255, 255, 0.25);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      padding: 0 2px 1px;
+      margin: 0 auto;
+      display: block;
+      outline: none;
+      border-radius: 4px;
+      -moz-appearance: textfield;
+    }
+
+    .kg-input::-webkit-outer-spin-button,
+    .kg-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .kg-input:focus {
+      border-bottom-color: var(--accent);
+      background: rgba(10, 132, 255, 0.12);
+    }
+
     .step-val span {
       font-size: 10px;
       color: var(--text-sec);
       font-weight: 600;
       text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
     }
 
     .check-btn {
@@ -784,7 +837,7 @@
       cursor: pointer;
     }
 
-    /* MODAL STORICO */
+    /* MODAL STORICO & RECAP */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -809,7 +862,7 @@
       border-top-right-radius: 24px;
       padding: 18px 18px calc(24px + var(--safe-bottom));
       border-top: 0.5px solid var(--border);
-      max-height: 78vh;
+      max-height: 82vh;
       overflow-y: auto;
     }
 
@@ -821,6 +874,91 @@
       margin: 0 auto 14px;
     }
 
+    .pr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pr-box {
+      background: var(--surface-2);
+      border: 0.5px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .pr-box.gold {
+      background: var(--gold-soft);
+      border-color: rgba(255, 214, 10, 0.35);
+    }
+
+    .pr-box .pr-k {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-sec);
+      letter-spacing: 0.3px;
+    }
+
+    .pr-box.gold .pr-k {
+      color: var(--gold);
+    }
+
+    .pr-box .pr-v {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 3px;
+      color: var(--text);
+    }
+
+    .pr-box .pr-s {
+      font-size: 10.5px;
+      color: var(--text-sec);
+      margin-top: 2px;
+    }
+
+    .trend-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 54px;
+      background: var(--surface-2);
+      padding: 10px 10px 6px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .trend-bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .trend-bar-fill {
+      width: 100%;
+      max-width: 26px;
+      background: var(--accent);
+      border-radius: 5px 5px 2px 2px;
+      min-height: 6px;
+      transition: height 0.25s ease;
+    }
+
+    .trend-bar-col:last-child .trend-bar-fill {
+      background: var(--green);
+    }
+
+    .trend-bar-lbl {
+      font-size: 9.5px;
+      color: var(--text-sec);
+      font-weight: 700;
+    }
+
     .hist-item {
       background: var(--surface-2);
       border-radius: 12px;
@@ -829,7 +967,34 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       font-size: 13.5px;
+    }
+
+    .hist-vol {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sec);
+      background: var(--surface);
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .recap-pr-row {
+      background: var(--gold-soft);
+      border: 0.5px solid rgba(255, 214, 10, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .recap-pr-row strong {
+      color: var(--gold);
     }
 
     .toast {
@@ -1003,14 +1168,27 @@
     </button>
   </nav>
 
-  <!-- MODAL STORICO ESERCIZIO -->
-  <div id="historyModal" class="modal-backdrop" onclick="closeHistoryModal(event)">
+  <!-- MODAL STORICO & PR ESERCIZIO -->
+  <div id="historyModal" class="modal-backdrop" onclick="closeModalBackdrop(event, 'historyModal')">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div>
       <h3 id="modalExTitle" style="margin:0 0 4px; font-size:19px;">Storico</h3>
-      <p id="modalExSub" style="margin:0 0 14px; font-size:12.5px; color:var(--text-sec);">Ultime sedute registrate</p>
+      <p id="modalExSub" style="margin:0 0 12px; font-size:12.5px; color:var(--text-sec);">Record personali e andamento sedute</p>
+      <div id="modalPrCards"></div>
+      <div id="modalTrendChart"></div>
       <div id="modalHistoryList"></div>
       <button class="ios-btn secondary" style="margin-top:10px; margin-bottom:0;" onclick="document.getElementById('historyModal').classList.remove('open')">Chiudi</button>
+    </div>
+  </div>
+
+  <!-- MODAL RIEPILOGO FINE SEDUTA -->
+  <div id="recapModal" class="modal-backdrop" onclick="closeModalBackdrop(event, 'recapModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <h3 id="recapTitle" style="margin:0 0 4px; font-size:20px;">Seduta Completata</h3>
+      <p id="recapSubtitle" style="margin:0 0 14px; font-size:12.5px; color:var(--text-sec);">Riepilogo carichi e record personali</p>
+      <div id="recapBody"></div>
+      <button class="ios-btn primary" style="margin-top:12px; margin-bottom:0;" onclick="document.getElementById('recapModal').classList.remove('open')">Ottimo, chiudi</button>
     </div>
   </div>
 
@@ -1323,8 +1501,8 @@
     let state = loadState();
     let activeTab = "workout";
     let timerInterval = null;
-let timerEndTime = 0;
-let audioCtx = null;
+    let timerEndTime = 0;
+    let audioCtx = null;
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1335,13 +1513,95 @@ let audioCtx = null;
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(t._to);
-      t._to = setTimeout(() => t.classList.remove("show"), 2000);
+      t._to = setTimeout(() => t.classList.remove("show"), 2300);
     }
 
     function getLastLog(exId) {
       const list = state.history[exId];
       if (!list || list.length === 0) return null;
       return list[0];
+    }
+
+    // Calcola statistiche storiche e record di un esercizio
+    function getExercisePRStats(exId) {
+      const logs = state.history[exId] || [];
+      let maxKg = 0;
+      let maxKgReps = 0;
+      let best1RM = 0;
+      let best1RMDetail = "";
+      const bestRepsAtWeight = {}; // chiave: peso (es. "14") -> max reps registrate
+
+      logs.forEach(entry => {
+        (entry.sets || []).forEach(s => {
+          const kg = Number(s.kg) || 0;
+          const reps = Number(s.reps) || 0;
+          if (kg <= 0 || reps <= 0) return;
+
+          if (kg > maxKg || (kg === maxKg && reps > maxKgReps)) {
+            maxKg = kg;
+            maxKgReps = reps;
+          }
+
+          const est1RM = kg * (1 + reps / 30);
+          if (est1RM > best1RM) {
+            best1RM = est1RM;
+            best1RMDetail = `${kg} kg × ${reps}`;
+          }
+
+          const key = String(kg);
+          if (!bestRepsAtWeight[key] || reps > bestRepsAtWeight[key]) {
+            bestRepsAtWeight[key] = reps;
+          }
+        });
+      });
+
+      return { maxKg, maxKgReps, best1RM, best1RMDetail, bestRepsAtWeight, hasHistory: logs.length > 0 };
+    }
+
+    // Valuta se una serie (kg, reps) batte un PR rispetto allo storico (e alle altre serie spuntate oggi)
+    function evaluateSetPR(exId, setIdx) {
+      const sets = state.draft[exId] || [];
+      const current = sets[setIdx];
+      if (!current || !current.done) return null;
+
+      const kg = Number(current.kg) || 0;
+      const reps = Number(current.reps) || 0;
+      if (kg <= 0 || reps <= 0) return null;
+
+      const stats = getExercisePRStats(exId);
+      if (!stats.hasHistory) return null;
+
+      // Controlla anche eventuali altre serie già spuntate prima nella stessa seduta
+      let prevMaxKg = stats.maxKg;
+      let prevBestRepsAtKg = stats.bestRepsAtWeight[String(kg)] || 0;
+
+      sets.forEach((other, i) => {
+        if (i !== setIdx && other.done) {
+          const oKg = Number(other.kg) || 0;
+          const oReps = Number(other.reps) || 0;
+          if (oKg > prevMaxKg) prevMaxKg = oKg;
+          if (oKg === kg && oReps > prevBestRepsAtKg) prevBestRepsAtKg = oReps;
+        }
+      });
+
+      if (kg > prevMaxKg) {
+        return {
+          type: "weight",
+          badge: `🏆 PR Peso (+${Math.round((kg - prevMaxKg) * 10) / 10} kg)`,
+          summary: `Nuovo carico max: ${kg} kg × ${reps} (prec. ${prevMaxKg} kg)`
+        };
+      }
+
+      if (prevBestRepsAtKg > 0 && reps > prevBestRepsAtKg) {
+        const diff = reps - prevBestRepsAtKg;
+        return {
+          type: "reps",
+          badge: `🔥 PR +${diff} rep @ ${kg} kg`,
+          summary: `${kg} kg × ${reps} rep (prec. ${prevBestRepsAtKg} rep)`
+        };
+      }
+
+      return null;
     }
 
     function ensureDraftForExercise(ex) {
@@ -1413,12 +1673,26 @@ let audioCtx = null;
       const sets = state.draft[exId];
       if (!sets || !sets[setIdx]) return;
       if (field === "kg") {
-        sets[setIdx].kg = Math.max(0, Math.round((sets[setIdx].kg + delta) * 10) / 10);
+        sets[setIdx].kg = Math.max(0, Math.round((Number(sets[setIdx].kg) + delta) * 100) / 100);
       } else {
         sets[setIdx].reps = Math.max(1, sets[setIdx].reps + delta);
       }
       saveState();
       renderWorkout();
+    }
+
+    function setManualWeight(exId, setIdx, rawVal) {
+      const sets = state.draft[exId];
+      if (!sets || !sets[setIdx]) return;
+      const normalized = String(rawVal).replace(",", ".");
+      const parsed = parseFloat(normalized);
+      if (!isNaN(parsed) && parsed >= 0) {
+        sets[setIdx].kg = Math.round(parsed * 100) / 100;
+        saveState();
+        renderWorkout();
+      } else {
+        renderWorkout();
+      }
     }
 
     function applySuggestedIncrease(exId) {
@@ -1463,6 +1737,10 @@ let audioCtx = null;
       updateProgressPill();
 
       if (!wasDone) {
+        const pr = evaluateSetPR(exId, setIdx);
+        if (pr) {
+          showToast(`${pr.badge} su ${ex.name}!`);
+        }
         startTimer(ex.restSec || 90, `${ex.name} · ${sets[setIdx].label}`);
       }
     }
@@ -1471,15 +1749,46 @@ let audioCtx = null;
       const day = state.program[state.selectedDay];
       const today = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "short", year: "numeric" });
       let savedCount = 0;
+      let totalSetsDone = 0;
+      let totalVolume = 0;
+      let prevDayVolume = 0;
+      const prsToday = [];
+      const exercisesSummary = [];
 
       day.exercises.forEach(ex => {
         const sets = ensureDraftForExercise(ex);
         const completedSets = sets.filter(s => s.done);
+        const last = getLastLog(ex.id);
+        if (last && last.sets) {
+          last.sets.forEach(s => {
+            prevDayVolume += (Number(s.kg) || 0) * (Number(s.reps) || 0);
+          });
+        }
+
         if (completedSets.length > 0) {
+          let exVol = 0;
+          completedSets.forEach((s, idx) => {
+            const realIdx = sets.indexOf(s);
+            const pr = evaluateSetPR(ex.id, realIdx);
+            if (pr) {
+              prsToday.push({ exName: ex.name, badge: pr.badge, summary: pr.summary });
+            }
+            const vol = (Number(s.kg) || 0) * (Number(s.reps) || 0);
+            exVol += vol;
+            totalVolume += vol;
+            totalSetsDone++;
+          });
+
+          exercisesSummary.push({
+            name: ex.name,
+            setsText: completedSets.map(s => `${s.kg}×${s.reps}`).join(" · "),
+            vol: Math.round(exVol)
+          });
+
           if (!state.history[ex.id]) state.history[ex.id] = [];
           state.history[ex.id].unshift({
             date: today,
-            sets: sets.map(s => ({ label: s.label, kg: s.kg, reps: s.reps }))
+            sets: completedSets.map(s => ({ label: s.label, kg: s.kg, reps: s.reps }))
           });
           if (state.history[ex.id].length > 20) state.history[ex.id].pop();
           savedCount++;
@@ -1487,14 +1796,75 @@ let audioCtx = null;
         delete state.draft[ex.id];
       });
 
+      if (savedCount === 0) {
+        showToast("Spunta almeno una serie prima di chiudere");
+        return;
+      }
+
       saveState();
       stopTimer();
       renderAll();
-      if (savedCount > 0) {
-        showToast(`Seduta salvata (${savedCount} esercizi)`);
-      } else {
-        showToast("Spunta almeno una serie prima di chiudere");
+
+      // Mostra modale riepilogo seduta
+      const roundedVol = Math.round(totalVolume);
+      const diffVol = prevDayVolume > 0 ? Math.round(totalVolume - prevDayVolume) : null;
+      const diffText = diffVol !== null
+        ? (diffVol >= 0 ? `+${diffVol} kg vs scorsa` : `${diffVol} kg vs scorsa`)
+        : "Prima seduta";
+
+      document.getElementById("recapTitle").textContent = `${day.short} Completato`;
+      document.getElementById("recapSubtitle").textContent = `${today} · ${savedCount} esercizi salvati nello storico`;
+
+      let html = `
+        <div class="pr-grid">
+          <div class="pr-box">
+            <div class="pr-k">Serie</div>
+            <div class="pr-v">${totalSetsDone}</div>
+            <div class="pr-s">${savedCount} esercizi</div>
+          </div>
+          <div class="pr-box">
+            <div class="pr-k">Volume</div>
+            <div class="pr-v">${roundedVol} kg</div>
+            <div class="pr-s">${diffText}</div>
+          </div>
+          <div class="pr-box ${prsToday.length > 0 ? "gold" : ""}">
+            <div class="pr-k">Nuovi PR</div>
+            <div class="pr-v">${prsToday.length}</div>
+            <div class="pr-s">${prsToday.length > 0 ? "Record battuti!" : "Consolidamento"}</div>
+          </div>
+        </div>
+      `;
+
+      if (prsToday.length > 0) {
+        html += `<div style="font-size:12px; font-weight:700; color:var(--gold); margin:6px 0 8px; text-transform:uppercase;">Record battuti oggi</div>`;
+        prsToday.forEach(p => {
+          html += `
+            <div class="recap-pr-row">
+              <div>
+                <strong>${p.exName}</strong>
+                <div style="font-size:11.5px; color:var(--text-sec); margin-top:2px;">${p.summary}</div>
+              </div>
+              <span class="badge badge-pr">${p.badge}</span>
+            </div>
+          `;
+        });
       }
+
+      html += `<div style="font-size:12px; font-weight:700; color:var(--text-sec); margin:10px 0 8px; text-transform:uppercase;">Dettaglio Seduta</div>`;
+      exercisesSummary.forEach(item => {
+        html += `
+          <div class="hist-item">
+            <div>
+              <div style="font-weight:700; margin-bottom:2px;">${item.name}</div>
+              <div style="font-size:12px; color:var(--text-sec);">${item.setsText}</div>
+            </div>
+            <span class="hist-vol">${item.vol} kg</span>
+          </div>
+        `;
+      });
+
+      document.getElementById("recapBody").innerHTML = html;
+      document.getElementById("recapModal").classList.add("open");
     }
 
     function renderWorkout() {
@@ -1508,6 +1878,7 @@ let audioCtx = null;
       day.exercises.forEach(ex => {
         const sets = ensureDraftForExercise(ex);
         const last = getLastLog(ex.id);
+        const stats = getExercisePRStats(ex.id);
         const allDone = sets.length > 0 && sets.every(s => s.done);
 
         let showUpgradeBadge = false;
@@ -1522,6 +1893,10 @@ let audioCtx = null;
           ? `<span class="badge badge-top">1 Top Set + 1 Back-off</span>`
           : `<span class="badge badge-std">${sets.length}×${ex.targetReps}</span>`;
 
+        const prMetaBadge = stats.hasHistory
+          ? `<span class="badge badge-pr">PR ${stats.maxKg} kg</span>`
+          : "";
+
         const upgradeHtml = showUpgradeBadge
           ? `<span class="badge badge-up" onclick="applySuggestedIncrease('${ex.id}')">↑ +2.5 kg suggeriti</span>`
           : "";
@@ -1530,7 +1905,10 @@ let audioCtx = null;
         sets.forEach((s, idx) => {
           const prevText = last && last.sets[idx]
             ? `Ultima: ${last.sets[idx].kg} kg × ${last.sets[idx].reps}`
-            : "Prima volta";
+            : (last && last.sets[0] ? `Ultima: ${last.sets[0].kg} kg × ${last.sets[0].reps}` : "Prima volta");
+
+          const prHit = evaluateSetPR(ex.id, idx);
+          const prBadgeHtml = prHit ? `<span class="badge badge-pr">${prHit.badge}</span>` : "";
 
           let backoffBar = "";
           if (ex.mode === "topset" && idx === 1) {
@@ -1547,16 +1925,25 @@ let audioCtx = null;
           }
 
           setsHtml += `
-            <div class="set-row ${s.done ? "done" : ""}">
+            <div class="set-row ${s.done ? "done" : ""} ${prHit ? "pr-hit" : ""}">
               <div class="set-top-line">
-                <span class="set-label">${s.label} <span class="target-tag">(${s.target})</span></span>
+                <span class="set-label">${s.label} <span class="target-tag">(${s.target})</span> ${prBadgeHtml}</span>
                 <span class="set-prev">${prevText}</span>
               </div>
               <div class="set-controls">
                 <div class="stepper">
                   <button class="step-btn" onclick="adjustValue('${ex.id}', ${idx}, 'kg', -2.5)">−</button>
                   <div class="step-val">
-                    <strong>${s.kg}</strong>
+                    <input
+                      class="kg-input"
+                      type="number"
+                      step="any"
+                      inputmode="decimal"
+                      value="${s.kg}"
+                      aria-label="Peso in kg"
+                      onfocus="this.select()"
+                      onchange="setManualWeight('${ex.id}', ${idx}, this.value)"
+                    />
                     <span>kg</span>
                   </div>
                   <button class="step-btn" onclick="adjustValue('${ex.id}', ${idx}, 'kg', 2.5)">+</button>
@@ -1583,6 +1970,7 @@ let audioCtx = null;
               <div class="ex-meta">
                 ${modeBadge}
                 <span class="badge badge-rest">Rec. ${ex.restLabel}</span>
+                ${prMetaBadge}
                 ${upgradeHtml}
               </div>
             </div>
@@ -1706,14 +2094,69 @@ let audioCtx = null;
 
       document.getElementById("modalExTitle").textContent = ex.name;
       const logs = state.history[exId] || [];
+      const stats = getExercisePRStats(exId);
+      const prCardsEl = document.getElementById("modalPrCards");
+      const trendEl = document.getElementById("modalTrendChart");
       const list = document.getElementById("modalHistoryList");
+
+      prCardsEl.innerHTML = "";
+      trendEl.innerHTML = "";
       list.innerHTML = "";
 
       if (logs.length === 0) {
         list.innerHTML = `<p style="color:var(--text-sec); font-size:13.5px;">Nessuna seduta ancora registrata per questo esercizio.</p>`;
       } else {
+        // Record cards
+        const est1RM = Math.round(stats.best1RM * 10) / 10;
+        const repRecordsList = Object.entries(stats.bestRepsAtWeight)
+          .sort((a, b) => Number(b[0]) - Number(a[0]))
+          .slice(0, 2)
+          .map(([w, r]) => `${w}kg×${r}`)
+          .join(" · ");
+
+        prCardsEl.innerHTML = `
+          <div class="pr-grid">
+            <div class="pr-box gold">
+              <div class="pr-k">PR Peso</div>
+              <div class="pr-v">${stats.maxKg} kg</div>
+              <div class="pr-s">× ${stats.maxKgReps} rep</div>
+            </div>
+            <div class="pr-box">
+              <div class="pr-k">1RM Stimato</div>
+              <div class="pr-v">${est1RM} kg</div>
+              <div class="pr-s">${stats.best1RMDetail}</div>
+            </div>
+            <div class="pr-box">
+              <div class="pr-k">Top Rep/Peso</div>
+              <div class="pr-v" style="font-size:13.5px;">${repRecordsList || "-"}</div>
+              <div class="pr-s">${logs.length} sedute</div>
+            </div>
+          </div>
+        `;
+
+        // Mini grafico ultime 6 sedute (top kg)
+        const recent = logs.slice(0, 6).reverse();
+        if (recent.length >= 2) {
+          const topWeights = recent.map(e => Math.max(...e.sets.map(s => Number(s.kg) || 0)));
+          const maxW = Math.max(...topWeights, 1);
+          const minW = Math.min(...topWeights);
+          const barsHtml = recent.map((e, i) => {
+            const w = topWeights[i];
+            const pct = maxW === minW ? 75 : Math.round(30 + ((w - minW) / (maxW - minW)) * 65);
+            return `
+              <div class="trend-bar-col">
+                <div class="trend-bar-fill" style="height:${pct}%"></div>
+                <div class="trend-bar-lbl">${w}kg</div>
+              </div>
+            `;
+          }).join("");
+          trendEl.innerHTML = `<div class="trend-bars">${barsHtml}</div>`;
+        }
+
+        // Lista sedute con tonnellaggio
         logs.forEach(entry => {
           const summary = entry.sets.map(s => `${s.label}: <strong>${s.kg} kg × ${s.reps}</strong>`).join(" · ");
+          const vol = Math.round(entry.sets.reduce((acc, s) => acc + (Number(s.kg) || 0) * (Number(s.reps) || 0), 0));
           const item = document.createElement("div");
           item.className = "hist-item";
           item.innerHTML = `
@@ -1721,6 +2164,7 @@ let audioCtx = null;
               <div style="font-size:11.5px; color:var(--text-sec); margin-bottom:3px;">${entry.date}</div>
               <div>${summary}</div>
             </div>
+            <span class="hist-vol">${vol} kg</span>
           `;
           list.appendChild(item);
         });
@@ -1729,9 +2173,9 @@ let audioCtx = null;
       document.getElementById("historyModal").classList.add("open");
     }
 
-    function closeHistoryModal(e) {
-      if (e.target.id === "historyModal") {
-        document.getElementById("historyModal").classList.remove("open");
+    function closeModalBackdrop(e, id) {
+      if (e.target.id === id) {
+        document.getElementById(id).classList.remove("open");
       }
     }
 
