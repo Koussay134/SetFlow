@@ -622,7 +622,7 @@
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-top: 0.5px solid var(--border);
-      padding: 9px 12px calc(9px + var(--safe-bottom));
+      padding: 9px 8px calc(9px + var(--safe-bottom));
       display: flex;
       justify-content: space-around;
       align-items: center;
@@ -640,15 +640,15 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       cursor: pointer;
       padding: 2px 0;
     }
 
     .tab-item svg {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -661,7 +661,7 @@
       color: var(--accent);
     }
 
-    /* WARMUP & SETTINGS VIEWS */
+    /* WARMUP, HISTORY & SETTINGS VIEWS */
     .section-card {
       background: var(--surface);
       border: 0.5px solid var(--border);
@@ -681,6 +681,127 @@
       font-size: 13px;
       color: var(--text-sec);
       line-height: 1.4;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      border: 0.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-sec);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .pr-board-row {
+      background: var(--surface-2);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .pr-board-row:active {
+      opacity: 0.85;
+    }
+
+    .pr-board-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .pr-board-sub {
+      font-size: 11.5px;
+      color: var(--text-sec);
+    }
+
+    .pr-board-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .pr-board-kg {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .pr-board-1rm {
+      font-size: 11px;
+      color: var(--text-sec);
+      margin-top: 2px;
+    }
+
+    .session-log-card {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 9px;
+      border: 0.5px solid var(--border);
+      cursor: pointer;
+    }
+
+    .session-log-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .session-log-title {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .session-log-meta {
+      font-size: 11.5px;
+      color: var(--text-sec);
+      margin-top: 3px;
+    }
+
+    .session-log-details {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 0.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+
+    .session-log-ex {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
     }
 
     .warm-item {
@@ -923,7 +1044,7 @@
       display: flex;
       align-items: flex-end;
       gap: 6px;
-      height: 54px;
+      height: 60px;
       background: var(--surface-2);
       padding: 10px 10px 6px;
       border-radius: 12px;
@@ -1070,7 +1191,37 @@
     <div id="exerciseList"></div>
   </main>
 
-  <!-- TAB 2: RISCALDAMENTO -->
+  <!-- TAB 2: STORICO & PR -->
+  <section id="view-history" class="container hidden">
+    <div id="historyOverview"></div>
+
+    <div class="section-card">
+      <h3>Andamento Esercizio</h3>
+      <p class="desc">Seleziona un esercizio per vedere progressione e grafico dei carichi.</p>
+      <select id="historyExSelect" class="ios-select" style="margin-bottom:12px;" onchange="renderHistoryExerciseDetail()"></select>
+      <div id="historyExDetail"></div>
+    </div>
+
+    <div class="section-card">
+      <h3>Bacheca Record Personali (PR)</h3>
+      <p class="desc">Tocca un esercizio per aprire il dettaglio completo delle serie.</p>
+      <div class="chip-row" id="prDayFilters">
+        <button class="filter-chip active" data-filter="all" onclick="setPrFilter('all')">Tutti</button>
+        <button class="filter-chip" data-filter="0" onclick="setPrFilter('0')">Upper A</button>
+        <button class="filter-chip" data-filter="1" onclick="setPrFilter('1')">Braccia & Lower</button>
+        <button class="filter-chip" data-filter="2" onclick="setPrFilter('2')">Upper B</button>
+      </div>
+      <div id="prBoardList"></div>
+    </div>
+
+    <div class="section-card">
+      <h3>Diario Sedute</h3>
+      <p class="desc">Tutte le sessioni registrate in ordine cronologico (tocca per espandere).</p>
+      <div id="sessionLogList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: RISCALDAMENTO -->
   <section id="view-warmup" class="container hidden">
     <div class="section-card">
       <h3>1. Avvicinamento ai Top Set</h3>
@@ -1102,7 +1253,7 @@
     </div>
   </section>
 
-  <!-- TAB 3: SCHEDA & BACKUP -->
+  <!-- TAB 4: SCHEDA & BACKUP -->
   <section id="view-settings" class="container hidden">
     <div class="section-card">
       <h3>Aggiungi Esercizio al Giorno Corrente</h3>
@@ -1157,6 +1308,10 @@
     <button class="tab-item active" data-tab="workout" onclick="switchTab('workout')">
       <svg viewBox="0 0 24 24"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M2 10.5v3M22 10.5v3M9 6.5v11M15 6.5v11"/></svg>
       <span>Allenamento</span>
+    </button>
+    <button class="tab-item" data-tab="history" onclick="switchTab('history')">
+      <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+      <span>Storico</span>
     </button>
     <button class="tab-item" data-tab="warmup" onclick="switchTab('warmup')">
       <svg viewBox="0 0 24 24"><path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-2-1.5-3.5-1.5-5.5 2.5 1.5 4.5 4.2 4.5 7.5A9 9 0 1 1 3 12.5c0-4 2.8-7.5 6.5-9.5-.2 1.2.5 2.2 2.5-1z"/></svg>
@@ -1486,7 +1641,10 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.program)) return parsed;
+          if (parsed && Array.isArray(parsed.program)) {
+            if (!Array.isArray(parsed.sessions)) parsed.sessions = [];
+            return parsed;
+          }
         }
       } catch (e) {}
       return {
@@ -1494,12 +1652,15 @@
         program: JSON.parse(JSON.stringify(DEFAULT_PROGRAM)),
         draft: {},
         history: {},
+        sessions: [],
         warmupDone: {}
       };
     }
 
     let state = loadState();
     let activeTab = "workout";
+    let prFilter = "all";
+    let expandedSessionIdx = 0;
     let timerInterval = null;
     let timerEndTime = 0;
     let audioCtx = null;
@@ -1516,20 +1677,27 @@
       t._to = setTimeout(() => t.classList.remove("show"), 2300);
     }
 
+    function findExerciseById(exId) {
+      for (let d = 0; d < state.program.length; d++) {
+        const found = state.program[d].exercises.find(e => e.id === exId);
+        if (found) return { ex: found, dayIdx: d, day: state.program[d] };
+      }
+      return null;
+    }
+
     function getLastLog(exId) {
       const list = state.history[exId];
       if (!list || list.length === 0) return null;
       return list[0];
     }
 
-    // Calcola statistiche storiche e record di un esercizio
     function getExercisePRStats(exId) {
       const logs = state.history[exId] || [];
       let maxKg = 0;
       let maxKgReps = 0;
       let best1RM = 0;
       let best1RMDetail = "";
-      const bestRepsAtWeight = {}; // chiave: peso (es. "14") -> max reps registrate
+      const bestRepsAtWeight = {};
 
       logs.forEach(entry => {
         (entry.sets || []).forEach(s => {
@@ -1558,7 +1726,6 @@
       return { maxKg, maxKgReps, best1RM, best1RMDetail, bestRepsAtWeight, hasHistory: logs.length > 0 };
     }
 
-    // Valuta se una serie (kg, reps) batte un PR rispetto allo storico (e alle altre serie spuntate oggi)
     function evaluateSetPR(exId, setIdx) {
       const sets = state.draft[exId] || [];
       const current = sets[setIdx];
@@ -1571,7 +1738,6 @@
       const stats = getExercisePRStats(exId);
       if (!stats.hasHistory) return null;
 
-      // Controlla anche eventuali altre serie già spuntate prima nella stessa seduta
       let prevMaxKg = stats.maxKg;
       let prevBestRepsAtKg = stats.bestRepsAtWeight[String(kg)] || 0;
 
@@ -1650,8 +1816,10 @@
         btn.classList.toggle("active", btn.dataset.tab === tab);
       });
       document.getElementById("view-workout").classList.toggle("hidden", tab !== "workout");
+      document.getElementById("view-history").classList.toggle("hidden", tab !== "history");
       document.getElementById("view-warmup").classList.toggle("hidden", tab !== "warmup");
       document.getElementById("view-settings").classList.toggle("hidden", tab !== "settings");
+      document.getElementById("daySelector").classList.toggle("hidden", tab === "history");
       renderAll();
     }
 
@@ -1689,10 +1857,8 @@
       if (!isNaN(parsed) && parsed >= 0) {
         sets[setIdx].kg = Math.round(parsed * 100) / 100;
         saveState();
-        renderWorkout();
-      } else {
-        renderWorkout();
       }
+      renderWorkout();
     }
 
     function applySuggestedIncrease(exId) {
@@ -1767,7 +1933,7 @@
 
         if (completedSets.length > 0) {
           let exVol = 0;
-          completedSets.forEach((s, idx) => {
+          completedSets.forEach(s => {
             const realIdx = sets.indexOf(s);
             const pr = evaluateSetPR(ex.id, realIdx);
             if (pr) {
@@ -1780,6 +1946,7 @@
           });
 
           exercisesSummary.push({
+            exId: ex.id,
             name: ex.name,
             setsText: completedSets.map(s => `${s.kg}×${s.reps}`).join(" · "),
             vol: Math.round(exVol)
@@ -1790,7 +1957,7 @@
             date: today,
             sets: completedSets.map(s => ({ label: s.label, kg: s.kg, reps: s.reps }))
           });
-          if (state.history[ex.id].length > 20) state.history[ex.id].pop();
+          if (state.history[ex.id].length > 30) state.history[ex.id].pop();
           savedCount++;
         }
         delete state.draft[ex.id];
@@ -1801,12 +1968,26 @@
         return;
       }
 
+      const roundedVol = Math.round(totalVolume);
+      if (!Array.isArray(state.sessions)) state.sessions = [];
+      state.sessions.unshift({
+        id: "sess_" + Date.now(),
+        date: today,
+        dayIdx: state.selectedDay,
+        dayShort: day.short,
+        dayTitle: day.title,
+        setsCount: totalSetsDone,
+        volume: roundedVol,
+        prsCount: prsToday.length,
+        exercises: exercisesSummary
+      });
+      if (state.sessions.length > 60) state.sessions.pop();
+      expandedSessionIdx = 0;
+
       saveState();
       stopTimer();
       renderAll();
 
-      // Mostra modale riepilogo seduta
-      const roundedVol = Math.round(totalVolume);
       const diffVol = prevDayVolume > 0 ? Math.round(totalVolume - prevDayVolume) : null;
       const diffText = diffVol !== null
         ? (diffVol >= 0 ? `+${diffVol} kg vs scorsa` : `${diffVol} kg vs scorsa`)
@@ -1983,6 +2164,287 @@
       });
     }
 
+    // Ricostruisce le sedute anche dallo storico per-esercizio già salvato in precedenza
+    function getCombinedSessions() {
+      if (Array.isArray(state.sessions) && state.sessions.length > 0) {
+        return state.sessions;
+      }
+      const grouped = {};
+      state.program.forEach((day, dayIdx) => {
+        day.exercises.forEach(ex => {
+          const logs = state.history[ex.id] || [];
+          logs.forEach(entry => {
+            const key = `${entry.date}_${dayIdx}`;
+            if (!grouped[key]) {
+              grouped[key] = {
+                date: entry.date,
+                dayIdx,
+                dayShort: day.short,
+                setsCount: 0,
+                volume: 0,
+                prsCount: 0,
+                exercises: []
+              };
+            }
+            const sets = entry.sets || [];
+            const exVol = sets.reduce((acc, s) => acc + (Number(s.kg) || 0) * (Number(s.reps) || 0), 0);
+            grouped[key].setsCount += sets.length;
+            grouped[key].volume += Math.round(exVol);
+            grouped[key].exercises.push({
+              exId: ex.id,
+              name: ex.name,
+              setsText: sets.map(s => `${s.kg}×${s.reps}`).join(" · "),
+              vol: Math.round(exVol)
+            });
+          });
+        });
+      });
+      return Object.values(grouped);
+    }
+
+    function setPrFilter(val) {
+      prFilter = val;
+      document.querySelectorAll("#prDayFilters .filter-chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.filter === val);
+      });
+      renderPrBoard();
+    }
+
+    function renderPrBoard() {
+      const board = document.getElementById("prBoardList");
+      board.innerHTML = "";
+      const items = [];
+
+      state.program.forEach((day, dIdx) => {
+        if (prFilter !== "all" && String(dIdx) !== prFilter) return;
+        day.exercises.forEach(ex => {
+          const stats = getExercisePRStats(ex.id);
+          const logs = state.history[ex.id] || [];
+          items.push({ ex, day, stats, count: logs.length });
+        });
+      });
+
+      const withData = items.filter(i => i.stats.hasHistory);
+      if (withData.length === 0) {
+        board.innerHTML = `<p style="color:var(--text-sec); font-size:13px; margin:4px 0 0;">Completa e chiudi una seduta per popolare i record personali.</p>`;
+        return;
+      }
+
+      withData.forEach(({ ex, day, stats, count }) => {
+        const est1RM = Math.round(stats.best1RM * 10) / 10;
+        const topRepsSummary = Object.entries(stats.bestRepsAtWeight)
+          .sort((a, b) => Number(b[0]) - Number(a[0]))
+          .slice(0, 2)
+          .map(([w, r]) => `${w} kg × ${r}`)
+          .join(" · ");
+
+        const row = document.createElement("div");
+        row.className = "pr-board-row";
+        row.onclick = () => openHistoryModal(ex.id);
+        row.innerHTML = `
+          <div>
+            <div class="pr-board-name">${ex.name}</div>
+            <div class="pr-board-sub">${day.short} · ${count} sedute · ${topRepsSummary}</div>
+          </div>
+          <div class="pr-board-right">
+            <div class="pr-board-kg">${stats.maxKg} kg × ${stats.maxKgReps}</div>
+            <div class="pr-board-1rm">1RM ~${est1RM} kg</div>
+          </div>
+        `;
+        board.appendChild(row);
+      });
+    }
+
+    function renderHistoryExerciseDetail() {
+      const select = document.getElementById("historyExSelect");
+      const detail = document.getElementById("historyExDetail");
+      const exId = select.value;
+      if (!exId) {
+        detail.innerHTML = "";
+        return;
+      }
+
+      const logs = state.history[exId] || [];
+      const stats = getExercisePRStats(exId);
+
+      if (logs.length === 0) {
+        detail.innerHTML = `<p style="color:var(--text-sec); font-size:13px; margin:0;">Nessun dato salvato per questo esercizio.</p>`;
+        return;
+      }
+
+      const est1RM = Math.round(stats.best1RM * 10) / 10;
+      const recent = logs.slice(0, 8).reverse();
+      const firstTopKg = Math.max(...recent[0].sets.map(s => Number(s.kg) || 0));
+      const lastTopKg = Math.max(...recent[recent.length - 1].sets.map(s => Number(s.kg) || 0));
+      const diffKg = Math.round((lastTopKg - firstTopKg) * 10) / 10;
+      const deltaLabel = recent.length >= 2
+        ? (diffKg >= 0 ? `+${diffKg} kg nel periodo` : `${diffKg} kg nel periodo`)
+        : "1 seduta";
+
+      let barsHtml = "";
+      if (recent.length >= 2) {
+        const topWeights = recent.map(e => Math.max(...e.sets.map(s => Number(s.kg) || 0)));
+        const maxW = Math.max(...topWeights, 1);
+        const minW = Math.min(...topWeights);
+        barsHtml = `
+          <div class="trend-bars">
+            ${recent.map((e, i) => {
+              const w = topWeights[i];
+              const pct = maxW === minW ? 75 : Math.round(30 + ((w - minW) / (maxW - minW)) * 65);
+              return `
+                <div class="trend-bar-col">
+                  <div class="trend-bar-fill" style="height:${pct}%"></div>
+                  <div class="trend-bar-lbl">${w}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      const lastThree = logs.slice(0, 3).map(entry => {
+        const summary = entry.sets.map(s => `${s.kg} kg × ${s.reps}`).join(" · ");
+        return `
+          <div class="hist-item" style="margin-bottom:6px;">
+            <span style="color:var(--text-sec); font-size:12px;">${entry.date}</span>
+            <strong>${summary}</strong>
+          </div>
+        `;
+      }).join("");
+
+      detail.innerHTML = `
+        <div class="pr-grid">
+          <div class="pr-box gold">
+            <div class="pr-k">Max Peso</div>
+            <div class="pr-v">${stats.maxKg} kg</div>
+            <div class="pr-s">× ${stats.maxKgReps} rep</div>
+          </div>
+          <div class="pr-box">
+            <div class="pr-k">1RM Stima</div>
+            <div class="pr-v">${est1RM} kg</div>
+            <div class="pr-s">${stats.best1RMDetail}</div>
+          </div>
+          <div class="pr-box">
+            <div class="pr-k">Trend</div>
+            <div class="pr-v" style="font-size:13.5px; color:${diffKg >= 0 ? "var(--green)" : "var(--orange)"};">${deltaLabel}</div>
+            <div class="pr-s">${logs.length} sedute</div>
+          </div>
+        </div>
+        ${barsHtml}
+        ${lastThree}
+      `;
+    }
+
+    function renderHistoryTab() {
+      const sessions = getCombinedSessions();
+      let totalSets = 0;
+      let totalVolume = 0;
+      let activeExercises = 0;
+
+      Object.values(state.history || {}).forEach(logs => {
+        if (logs && logs.length > 0) activeExercises++;
+        (logs || []).forEach(entry => {
+          (entry.sets || []).forEach(s => {
+            totalSets++;
+            totalVolume += (Number(s.kg) || 0) * (Number(s.reps) || 0);
+          });
+        });
+      });
+
+      const volTons = totalVolume >= 1000
+        ? `${(totalVolume / 1000).toFixed(1)} t`
+        : `${Math.round(totalVolume)} kg`;
+
+      document.getElementById("historyOverview").innerHTML = `
+        <div class="pr-grid" style="margin-bottom:14px;">
+          <div class="pr-box">
+            <div class="pr-k">Sedute</div>
+            <div class="pr-v">${sessions.length}</div>
+            <div class="pr-s">${totalSets} serie tot.</div>
+          </div>
+          <div class="pr-box">
+            <div class="pr-k">Volume Tot.</div>
+            <div class="pr-v">${volTons}</div>
+            <div class="pr-s">${Math.round(totalVolume)} kg</div>
+          </div>
+          <div class="pr-box gold">
+            <div class="pr-k">Esercizi</div>
+            <div class="pr-v">${activeExercises}</div>
+            <div class="pr-s">con PR attivi</div>
+          </div>
+        </div>
+      `;
+
+      // Popola dropdown esercizi
+      const select = document.getElementById("historyExSelect");
+      const prevVal = select.value;
+      select.innerHTML = "";
+      state.program.forEach(day => {
+        const grp = document.createElement("optgroup");
+        grp.label = day.short;
+        day.exercises.forEach(ex => {
+          const opt = document.createElement("option");
+          opt.value = ex.id;
+          const logsCount = (state.history[ex.id] || []).length;
+          opt.textContent = logsCount > 0 ? `${ex.name} (${logsCount})` : ex.name;
+          grp.appendChild(opt);
+        });
+        select.appendChild(grp);
+      });
+      if (prevVal && Array.from(select.options).some(o => o.value === prevVal)) {
+        select.value = prevVal;
+      }
+      renderHistoryExerciseDetail();
+      renderPrBoard();
+
+      // Diario sedute
+      const logList = document.getElementById("sessionLogList");
+      logList.innerHTML = "";
+      if (sessions.length === 0) {
+        logList.innerHTML = `<p style="color:var(--text-sec); font-size:13px; margin:0;">Nessuna seduta ancora registrata. Completa le serie in Allenamento e premi "Chiudi Seduta".</p>`;
+      } else {
+        sessions.forEach((sess, idx) => {
+          const isOpen = expandedSessionIdx === idx;
+          const card = document.createElement("div");
+          card.className = "session-log-card";
+          card.onclick = () => {
+            expandedSessionIdx = expandedSessionIdx === idx ? -1 : idx;
+            renderHistoryTab();
+          };
+
+          const prBadge = sess.prsCount > 0
+            ? `<span class="badge badge-pr">🏆 ${sess.prsCount} PR</span>`
+            : "";
+
+          const detailsHtml = isOpen
+            ? `<div class="session-log-details">
+                ${(sess.exercises || []).map(e => `
+                  <div class="session-log-ex">
+                    <span style="font-weight:600;">${e.name}</span>
+                    <span style="color:var(--text-sec); text-align:right;">${e.setsText}</span>
+                  </div>
+                `).join("")}
+              </div>`
+            : "";
+
+          card.innerHTML = `
+            <div class="session-log-head">
+              <div>
+                <div class="session-log-title">${sess.dayShort} · ${sess.date}</div>
+                <div class="session-log-meta">${sess.setsCount} serie · Volume ${sess.volume} kg</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                ${prBadge}
+                <span style="color:var(--text-ter); font-size:14px;">${isOpen ? "▾" : "›"}</span>
+              </div>
+            </div>
+            ${detailsHtml}
+          `;
+          logList.appendChild(card);
+        });
+      }
+    }
+
     function renderWarmup() {
       const day = state.program[state.selectedDay];
       document.getElementById("warmupDayTitle").textContent = `2. Attivazione Rapida — ${day.short}`;
@@ -2088,9 +2550,9 @@
     }
 
     function openHistoryModal(exId) {
-      const day = state.program[state.selectedDay];
-      const ex = day.exercises.find(e => e.id === exId);
-      if (!ex) return;
+      const found = findExerciseById(exId);
+      if (!found) return;
+      const ex = found.ex;
 
       document.getElementById("modalExTitle").textContent = ex.name;
       const logs = state.history[exId] || [];
@@ -2106,7 +2568,6 @@
       if (logs.length === 0) {
         list.innerHTML = `<p style="color:var(--text-sec); font-size:13.5px;">Nessuna seduta ancora registrata per questo esercizio.</p>`;
       } else {
-        // Record cards
         const est1RM = Math.round(stats.best1RM * 10) / 10;
         const repRecordsList = Object.entries(stats.bestRepsAtWeight)
           .sort((a, b) => Number(b[0]) - Number(a[0]))
@@ -2134,7 +2595,6 @@
           </div>
         `;
 
-        // Mini grafico ultime 6 sedute (top kg)
         const recent = logs.slice(0, 6).reverse();
         if (recent.length >= 2) {
           const topWeights = recent.map(e => Math.max(...e.sets.map(s => Number(s.kg) || 0)));
@@ -2153,7 +2613,6 @@
           trendEl.innerHTML = `<div class="trend-bars">${barsHtml}</div>`;
         }
 
-        // Lista sedute con tonnellaggio
         logs.forEach(entry => {
           const summary = entry.sets.map(s => `${s.label}: <strong>${s.kg} kg × ${s.reps}</strong>`).join(" · ");
           const vol = Math.round(entry.sets.reduce((acc, s) => acc + (Number(s.kg) || 0) * (Number(s.reps) || 0), 0));
@@ -2293,6 +2752,7 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (parsed && Array.isArray(parsed.program)) {
+            if (!Array.isArray(parsed.sessions)) parsed.sessions = [];
             state = parsed;
             saveState();
             selectDay(state.selectedDay || 0);
@@ -2319,6 +2779,7 @@
     function renderAll() {
       updateProgressPill();
       if (activeTab === "workout") renderWorkout();
+      if (activeTab === "history") renderHistoryTab();
       if (activeTab === "warmup") renderWarmup();
       if (activeTab === "settings") renderSettings();
     }
