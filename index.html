@@ -77,6 +77,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
+      gap: 8px;
     }
 
     .brand {
@@ -105,17 +106,24 @@
       letter-spacing: -0.6px;
     }
 
+    .header-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .progress-pill {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: var(--surface);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       border: 0.5px solid var(--border);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text);
+      font-variant-numeric: tabular-nums;
     }
 
     .progress-dot {
@@ -164,6 +172,10 @@
       font-weight: 500;
       opacity: 0.75;
       margin-top: 2px;
+      max-width: 96px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .seg-btn.active {
@@ -560,7 +572,7 @@
       cursor: pointer;
     }
 
-    /* DYNAMIC ISLAND TIMER - POSIZIONATO BEN SOPRA LA TAB BAR */
+    /* DYNAMIC ISLAND TIMER */
     .timer-island {
       position: fixed;
       left: 50%;
@@ -649,7 +661,7 @@
       color: var(--pink);
     }
 
-    /* BOTTOM TAB BAR iOS SEMPRE VISIBILE IN PRIMO PIANO */
+    /* BOTTOM TAB BAR iOS */
     .tab-bar {
       position: fixed;
       bottom: 0;
@@ -699,7 +711,7 @@
       color: var(--accent);
     }
 
-    /* WARMUP, HISTORY & SETTINGS VIEWS */
+    /* VIEWS */
     .section-card {
       background: var(--surface);
       border: 0.5px solid var(--border);
@@ -1041,7 +1053,7 @@
       flex-shrink: 0;
     }
 
-    /* MODAL STORICO & RECAP */
+    /* MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1246,24 +1258,29 @@
         <div class="brand-icon">SF</div>
         <div class="brand-title">SetFlow</div>
       </div>
-      <div class="progress-pill">
-        <span id="progressDot" class="progress-dot"></span>
-        <span id="progressText">0 / 0 serie</span>
+      <div class="header-pills">
+        <div id="sessionClockPill" class="progress-pill hidden" style="color:var(--text-sec);">
+          <span id="sessionClockText">00:00</span>
+        </div>
+        <div class="progress-pill">
+          <span id="progressDot" class="progress-dot"></span>
+          <span id="progressText">0 / 0 serie</span>
+        </div>
       </div>
     </div>
 
     <div class="segmented" id="daySelector">
       <button class="seg-btn active" data-day="0" onclick="selectDay(0)">
         Giorno 1
-        <span class="sub">Upper A</span>
+        <span class="sub" id="segSub0">Upper A</span>
       </button>
       <button class="seg-btn" data-day="1" onclick="selectDay(1)">
         Giorno 2
-        <span class="sub">Braccia & Lower</span>
+        <span class="sub" id="segSub1">Braccia & Lower</span>
       </button>
       <button class="seg-btn" data-day="2" onclick="selectDay(2)">
         Giorno 3
-        <span class="sub">Upper B</span>
+        <span class="sub" id="segSub2">Upper B</span>
       </button>
     </div>
   </header>
@@ -1297,9 +1314,9 @@
       <p class="desc">Tocca un esercizio per aprire il dettaglio completo delle serie.</p>
       <div class="chip-row" id="prDayFilters">
         <button class="filter-chip active" data-filter="all" onclick="setPrFilter('all')">Tutti</button>
-        <button class="filter-chip" data-filter="0" onclick="setPrFilter('0')">Upper A</button>
-        <button class="filter-chip" data-filter="1" onclick="setPrFilter('1')">Braccia & Lower</button>
-        <button class="filter-chip" data-filter="2" onclick="setPrFilter('2')">Upper B</button>
+        <button class="filter-chip" data-filter="0" onclick="setPrFilter('0')">Giorno 1</button>
+        <button class="filter-chip" data-filter="1" onclick="setPrFilter('1')">Giorno 2</button>
+        <button class="filter-chip" data-filter="2" onclick="setPrFilter('2')">Giorno 3</button>
       </div>
       <div id="prBoardList"></div>
     </div>
@@ -1346,6 +1363,26 @@
   <!-- TAB 4: SCHEDA & BACKUP -->
   <section id="view-settings" class="container hidden">
     <div class="section-card">
+      <h3>Impostazioni Giorno Corrente</h3>
+      <p class="desc">Rinomina il giorno selezionato in alto e personalizza il suo sottotitolo.</p>
+      <div class="form-grid">
+        <div>
+          <label class="field-lbl" for="editDayShortInput">Etichetta tab (es. Upper A)</label>
+          <input id="editDayShortInput" class="ios-input" />
+        </div>
+        <div>
+          <label class="field-lbl" for="editDayTitleInput">Titolo completo seduta</label>
+          <input id="editDayTitleInput" class="ios-input" />
+        </div>
+        <div>
+          <label class="field-lbl" for="editDaySubInput">Sottotitolo / Note generali</label>
+          <input id="editDaySubInput" class="ios-input" />
+        </div>
+        <button class="ios-btn secondary" style="margin-bottom:0;" onclick="saveDayMetadata()">Salva Nome Giorno</button>
+      </div>
+    </div>
+
+    <div class="section-card">
       <h3>Aggiungi Esercizio al Giorno Corrente</h3>
       <p class="desc">Personalizza la scheda senza toccare il codice.</p>
       <div class="form-grid">
@@ -1355,7 +1392,7 @@
             <option value="std">Serie Standard (2-3 set)</option>
             <option value="topset">Top Set + Back-off</option>
           </select>
-          <input id="newExSets" type="number" class="ios-input" value="2" min="1" max="5" placeholder="N. Serie" />
+          <input id="newExSets" type="number" class="ios-input" value="2" min="1" max="6" placeholder="N. Serie" />
         </div>
         <div class="form-row-2">
           <input id="newExReps" class="ios-input" value="10-12" placeholder="Rep target (es. 10-12)" />
@@ -1368,8 +1405,19 @@
 
     <div class="section-card">
       <h3 id="manageDayTitle">Esercizi in questo Giorno</h3>
-      <p class="desc">Riordina con ↑/↓ oppure modifica nome, serie e note senza eliminare l'esercizio.</p>
+      <p class="desc">Riordina con ↑/↓ oppure modifica nome, serie, back-off e note senza eliminare l'esercizio.</p>
       <div id="manageExerciseList"></div>
+    </div>
+
+    <div class="section-card">
+      <h3>Riscaldamento di questo Giorno</h3>
+      <p class="desc">Personalizza i punti della checklist attivazione per il giorno corrente.</p>
+      <div id="manageWarmupList" style="margin-bottom:10px;"></div>
+      <div class="form-grid">
+        <input id="newWarmTitle" class="ios-input" placeholder="Titolo step (es. Mobilità spalle elastico)" />
+        <input id="newWarmDetail" class="ios-input" placeholder="Dettaglio (es. 2 serie da 15 rep)" />
+        <button class="ios-btn secondary" style="margin-bottom:0;" onclick="addWarmupItem()">+ Aggiungi Step Riscaldamento</button>
+      </div>
     </div>
 
     <div class="section-card">
@@ -1419,7 +1467,7 @@
       <span>Riscaldamento</span>
     </button>
     <button class="tab-item" data-tab="settings" onclick="switchTab('settings')">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       <span>Scheda</span>
     </button>
   </nav>
@@ -1429,7 +1477,7 @@
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div>
       <h3 style="margin:0 0 4px; font-size:19px;">Modifica Esercizio</h3>
-      <p style="margin:0 0 14px; font-size:12.5px; color:var(--text-sec);">Aggiorna nome, serie, target o nota senza perdere lo storico.</p>
+      <p style="margin:0 0 14px; font-size:12.5px; color:var(--text-sec);">Aggiorna nome, serie, back-off, target o nota senza perdere lo storico.</p>
       <input type="hidden" id="editExIdx" />
       <div class="form-grid">
         <div>
@@ -1439,19 +1487,23 @@
         <div class="form-row-2">
           <div>
             <label class="field-lbl" for="editExMode">Modalità</label>
-            <select id="editExMode" class="ios-select">
+            <select id="editExMode" class="ios-select" onchange="toggleEditModeFields()">
               <option value="std">Serie Standard</option>
               <option value="topset">Top Set + Back-off</option>
             </select>
           </div>
-          <div>
-            <label class="field-lbl" for="editExSets">N. Serie (se Standard)</label>
+          <div id="editSetsWrap">
+            <label class="field-lbl" for="editExSets">N. Serie (Standard)</label>
             <input id="editExSets" type="number" class="ios-input" min="1" max="6" />
+          </div>
+          <div id="editBackoffWrap" class="hidden">
+            <label class="field-lbl" for="editExBackoffPct">Scarico Back-off (%)</label>
+            <input id="editExBackoffPct" type="number" class="ios-input" step="0.5" min="5" max="30" />
           </div>
         </div>
         <div class="form-row-2">
           <div>
-            <label class="field-lbl" for="editExReps">Target rep</label>
+            <label class="field-lbl" for="editExReps" id="editExRepsLbl">Target rep</label>
             <input id="editExReps" class="ios-input" />
           </div>
           <div>
@@ -1462,6 +1514,10 @@
         <div>
           <label class="field-lbl" for="editExNote">Nota tecnica</label>
           <input id="editExNote" class="ios-input" />
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
+          <input type="checkbox" id="editExResetDraft" style="width:18px; height:18px; accent-color:var(--accent);" />
+          <label for="editExResetDraft" style="font-size:12.5px; color:var(--text-sec);">Azzera le serie già impostate oggi per questo esercizio</label>
         </div>
         <button class="ios-btn primary" style="margin-top:6px;" onclick="saveEditedExercise()">Salva Modifiche</button>
         <button class="ios-btn secondary" style="margin-bottom:0;" onclick="document.getElementById('editExModal').classList.remove('open')">Annulla</button>
@@ -1816,7 +1872,8 @@
         history: {},
         sessions: [],
         presets: [],
-        warmupDone: {}
+        warmupDone: {},
+        sessionStartTs: null
       };
     }
 
@@ -1840,6 +1897,15 @@
       t._to = setTimeout(() => t.classList.remove("show"), 2300);
     }
 
+    function refreshDayHeaders() {
+      state.program.forEach((d, idx) => {
+        const sub = document.getElementById(`segSub${idx}`);
+        if (sub) sub.textContent = d.short || `Giorno ${idx + 1}`;
+        const filterBtn = document.querySelector(`#prDayFilters .filter-chip[data-filter="${idx}"]`);
+        if (filterBtn) filterBtn.textContent = d.short || `Giorno ${idx + 1}`;
+      });
+    }
+
     function findExerciseById(exId) {
       for (let d = 0; d < state.program.length; d++) {
         const found = state.program[d].exercises.find(e => e.id === exId);
@@ -1848,9 +1914,14 @@
       return null;
     }
 
+    function getSortedHistoryLogs(exId) {
+      const list = state.history[exId] || [];
+      return [...list].sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    }
+
     function getLastLog(exId) {
-      const list = state.history[exId];
-      if (!list || list.length === 0) return null;
+      const list = getSortedHistoryLogs(exId);
+      if (list.length === 0) return null;
       return list[0];
     }
 
@@ -1949,7 +2020,7 @@
     }
 
     function getExercisePRStats(exId) {
-      const logs = state.history[exId] || [];
+      const logs = getSortedHistoryLogs(exId);
       let maxKg = 0;
       let maxKgReps = 0;
       let best1RM = 0;
@@ -2039,7 +2110,7 @@
           const baseBackKg = last && last.sets[1] ? last.sets[1].kg : roundTo2_5(baseTopKg * (1 - (ex.backoffDrop || 0.135)));
           const baseBackReps = last && last.sets[1] ? last.sets[1].reps : 10;
           state.draft[ex.id] = [
-            { label: "Top Set", target: `6-8 rep`, kg: baseTopKg, reps: baseTopReps, done: false },
+            { label: "Top Set", target: "6-8 rep", kg: baseTopKg, reps: baseTopReps, done: false },
             { label: "Back-off", target: `${ex.backoffTarget || "9-12"} rep`, kg: baseBackKg, reps: baseBackReps, done: false }
           ];
         } else {
@@ -2059,11 +2130,21 @@
       } else {
         const arr = state.draft[ex.id];
         if (ex.mode === "topset") {
+          if (arr.length > 2) arr.length = 2;
           if (arr[0]) {
             arr[0].label = "Top Set";
             arr[0].target = "6-8 rep";
           }
-          if (arr[1]) {
+          if (!arr[1]) {
+            const baseKg = arr[0] ? arr[0].kg : (ex.defaultKg || 40);
+            arr[1] = {
+              label: "Back-off",
+              target: `${ex.backoffTarget || "9-12"} rep`,
+              kg: roundTo2_5(baseKg * (1 - (ex.backoffDrop || 0.135))),
+              reps: 10,
+              done: false
+            };
+          } else {
             arr[1].label = "Back-off";
             arr[1].target = `${ex.backoffTarget || "9-12"} rep`;
           }
@@ -2112,6 +2193,21 @@
       renderAll();
     }
 
+    function updateSessionClock() {
+      const pill = document.getElementById("sessionClockPill");
+      if (!state.sessionStartTs) {
+        pill.classList.add("hidden");
+        return;
+      }
+      pill.classList.remove("hidden");
+      const elapsedSec = Math.max(0, Math.floor((Date.now() - state.sessionStartTs) / 1000));
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = elapsedSec % 60;
+      document.getElementById("sessionClockText").textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    setInterval(updateSessionClock, 1000);
+
     function updateProgressPill() {
       const day = state.program[state.selectedDay];
       let total = 0;
@@ -2124,6 +2220,7 @@
       document.getElementById("progressText").textContent = `${done} / ${total} serie`;
       const dot = document.getElementById("progressDot");
       dot.classList.toggle("done", total > 0 && done === total);
+      updateSessionClock();
     }
 
     function adjustValue(exId, setIdx, field, delta) {
@@ -2196,9 +2293,12 @@
       const wasDone = sets[setIdx].done;
       sets[setIdx].done = !wasDone;
 
-      if (!wasDone && ex.mode === "topset" && setIdx === 0 && sets[1] && !sets[1].done) {
-        const drop = ex.backoffDrop || 0.135;
-        sets[1].kg = roundTo2_5(sets[0].kg * (1 - drop));
+      if (!wasDone) {
+        if (!state.sessionStartTs) state.sessionStartTs = Date.now();
+        if (ex.mode === "topset" && setIdx === 0 && sets[1] && !sets[1].done) {
+          const drop = ex.backoffDrop || 0.135;
+          sets[1].kg = roundTo2_5(sets[0].kg * (1 - drop));
+        }
       }
 
       saveState();
@@ -2216,7 +2316,14 @@
 
     function finishSession() {
       const day = state.program[state.selectedDay];
-      const today = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "short", year: "numeric" });
+      const now = new Date();
+      const nowTs = now.getTime();
+      const isoDate = now.toISOString().slice(0, 10);
+      const today = now.toLocaleDateString("it-IT", { day: "2-digit", month: "short", year: "numeric" });
+      const durationMin = state.sessionStartTs
+        ? Math.max(1, Math.round((nowTs - state.sessionStartTs) / 60000))
+        : null;
+
       let savedCount = 0;
       let totalSetsDone = 0;
       let totalVolume = 0;
@@ -2257,10 +2364,12 @@
 
           if (!state.history[ex.id]) state.history[ex.id] = [];
           state.history[ex.id].unshift({
+            ts: nowTs,
+            isoDate,
             date: today,
             sets: completedSets.map(s => ({ label: s.label, kg: s.kg, reps: s.reps }))
           });
-          if (state.history[ex.id].length > 30) state.history[ex.id].pop();
+          if (state.history[ex.id].length > 40) state.history[ex.id].pop();
           savedCount++;
         }
         delete state.draft[ex.id];
@@ -2274,8 +2383,11 @@
       const roundedVol = Math.round(totalVolume);
       if (!Array.isArray(state.sessions)) state.sessions = [];
       state.sessions.unshift({
-        id: "sess_" + Date.now(),
+        id: "sess_" + nowTs,
+        ts: nowTs,
+        isoDate,
         date: today,
+        durationMin,
         dayIdx: state.selectedDay,
         dayShort: day.short,
         dayTitle: day.title,
@@ -2284,8 +2396,9 @@
         prsCount: prsToday.length,
         exercises: exercisesSummary
       });
-      if (state.sessions.length > 60) state.sessions.pop();
+      if (state.sessions.length > 80) state.sessions.pop();
       expandedSessionIdx = 0;
+      state.sessionStartTs = null;
 
       saveState();
       stopTimer();
@@ -2295,16 +2408,17 @@
       const diffText = diffVol !== null
         ? (diffVol >= 0 ? `+${diffVol} kg vs scorsa` : `${diffVol} kg vs scorsa`)
         : "Prima seduta";
+      const durText = durationMin ? ` · ${durationMin} min` : "";
 
       document.getElementById("recapTitle").textContent = `${day.short} Completato`;
-      document.getElementById("recapSubtitle").textContent = `${today} · ${savedCount} esercizi salvati nello storico`;
+      document.getElementById("recapSubtitle").textContent = `${today}${durText} · ${savedCount} esercizi salvati`;
 
       let html = `
         <div class="pr-grid">
           <div class="pr-box">
             <div class="pr-k">Serie</div>
             <div class="pr-v">${totalSetsDone}</div>
-            <div class="pr-s">${savedCount} esercizi</div>
+            <div class="pr-s">${durationMin ? `${durationMin} min` : `${savedCount} esercizi`}</div>
           </div>
           <div class="pr-box">
             <div class="pr-k">Volume</div>
@@ -2479,16 +2593,17 @@
 
     function getCombinedSessions() {
       if (Array.isArray(state.sessions) && state.sessions.length > 0) {
-        return state.sessions;
+        return [...state.sessions].sort((a, b) => (b.ts || 0) - (a.ts || 0));
       }
       const grouped = {};
       state.program.forEach((day, dayIdx) => {
         day.exercises.forEach(ex => {
-          const logs = state.history[ex.id] || [];
+          const logs = getSortedHistoryLogs(ex.id);
           logs.forEach(entry => {
-            const key = `${entry.date}_${dayIdx}`;
+            const key = `${entry.isoDate || entry.date}_${dayIdx}`;
             if (!grouped[key]) {
               grouped[key] = {
+                ts: entry.ts || 0,
                 date: entry.date,
                 dayIdx,
                 dayShort: day.short,
@@ -2511,14 +2626,18 @@
           });
         });
       });
-      return Object.values(grouped);
+      return Object.values(grouped).sort((a, b) => (b.ts || 0) - (a.ts || 0));
     }
 
     function deleteSessionEntry(idx, event) {
       event.stopPropagation();
       if (!confirm("Vuoi rimuovere questa seduta dal diario?")) return;
-      if (Array.isArray(state.sessions) && state.sessions[idx]) {
-        state.sessions.splice(idx, 1);
+      const sorted = getCombinedSessions();
+      const target = sorted[idx];
+      if (!target || !Array.isArray(state.sessions)) return;
+      const realIdx = state.sessions.findIndex(s => s.id === target.id);
+      if (realIdx !== -1) {
+        state.sessions.splice(realIdx, 1);
         if (expandedSessionIdx >= state.sessions.length) expandedSessionIdx = 0;
         saveState();
         renderHistoryTab();
@@ -2526,11 +2645,13 @@
       }
     }
 
-    function deleteExerciseHistoryLog(exId, logIdx) {
+    function deleteExerciseHistoryLog(exId, logTs, logIdx) {
       if (!confirm("Vuoi eliminare questa voce dallo storico dell'esercizio?")) return;
-      const logs = state.history[exId];
-      if (logs && logs[logIdx]) {
-        logs.splice(logIdx, 1);
+      const list = state.history[exId];
+      if (!list) return;
+      const idx = logTs ? list.findIndex(item => item.ts === logTs) : logIdx;
+      if (idx !== -1 && list[idx]) {
+        list.splice(idx, 1);
         saveState();
         openHistoryModal(exId);
         renderAll();
@@ -2555,7 +2676,7 @@
         if (prFilter !== "all" && String(dIdx) !== prFilter) return;
         day.exercises.forEach(ex => {
           const stats = getExercisePRStats(ex.id);
-          const logs = state.history[ex.id] || [];
+          const logs = getSortedHistoryLogs(ex.id);
           items.push({ ex, day, stats, count: logs.length });
         });
       });
@@ -2600,7 +2721,7 @@
         return;
       }
 
-      const logs = state.history[exId] || [];
+      const logs = getSortedHistoryLogs(exId);
       const stats = getExercisePRStats(exId);
 
       if (logs.length === 0) {
@@ -2755,6 +2876,8 @@
             ? `<button class="mini-act-btn del" onclick="deleteSessionEntry(${idx}, event)">✕</button>`
             : "";
 
+          const durBadge = sess.durationMin ? ` · ${sess.durationMin} min` : "";
+
           const detailsHtml = isOpen
             ? `<div class="session-log-details">
                 ${(sess.exercises || []).map(e => `
@@ -2770,7 +2893,7 @@
             <div class="session-log-head">
               <div>
                 <div class="session-log-title">${sess.dayShort} · ${sess.date}</div>
-                <div class="session-log-meta">${sess.setsCount} serie · Volume ${sess.volume} kg</div>
+                <div class="session-log-meta">${sess.setsCount} serie · Volume ${sess.volume} kg${durBadge}</div>
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
                 ${prBadge}
@@ -2821,6 +2944,10 @@
 
     function renderSettings() {
       const day = state.program[state.selectedDay];
+      document.getElementById("editDayShortInput").value = day.short || "";
+      document.getElementById("editDayTitleInput").value = day.title || "";
+      document.getElementById("editDaySubInput").value = day.subtitle || "";
+
       document.getElementById("manageDayTitle").textContent = `Esercizi in ${day.short}`;
       const list = document.getElementById("manageExerciseList");
       list.innerHTML = "";
@@ -2828,11 +2955,14 @@
       day.exercises.forEach((ex, idx) => {
         const row = document.createElement("div");
         row.className = "manage-ex-row";
+        const dropInfo = ex.mode === "topset"
+          ? `Top Set + Back-off (-${Math.round((ex.backoffDrop || 0.135) * 100)}%)`
+          : `${ex.sets}×${ex.targetReps}`;
         row.innerHTML = `
           <div style="min-width:0;">
             <strong style="display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${ex.name}</strong>
             <div style="font-size:11.5px; color:var(--text-sec);">
-              ${ex.mode === "topset" ? "Top Set + Back-off" : `${ex.sets}×${ex.targetReps}`} · Rec ${ex.restLabel}
+              ${dropInfo} · Rec ${ex.restLabel}
             </div>
           </div>
           <div class="manage-ex-actions">
@@ -2845,7 +2975,65 @@
         list.appendChild(row);
       });
 
+      const warmList = document.getElementById("manageWarmupList");
+      warmList.innerHTML = "";
+      (day.warmup || []).forEach((w, idx) => {
+        const row = document.createElement("div");
+        row.className = "manage-ex-row";
+        row.innerHTML = `
+          <div style="min-width:0;">
+            <strong style="display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${w.title}</strong>
+            <div style="font-size:11.5px; color:var(--text-sec);">${w.detail}</div>
+          </div>
+          <button class="mini-act-btn del" onclick="removeWarmupItem(${idx})">✕</button>
+        `;
+        warmList.appendChild(row);
+      });
+
       renderPresets();
+    }
+
+    function saveDayMetadata() {
+      const day = state.program[state.selectedDay];
+      const shortVal = document.getElementById("editDayShortInput").value.trim();
+      const titleVal = document.getElementById("editDayTitleInput").value.trim();
+      const subVal = document.getElementById("editDaySubInput").value.trim();
+      if (!shortVal || !titleVal) {
+        showToast("Inserisci almeno etichetta e titolo del giorno");
+        return;
+      }
+      day.short = shortVal;
+      day.title = titleVal;
+      day.subtitle = subVal;
+      saveState();
+      refreshDayHeaders();
+      renderAll();
+      showToast("Nome giorno aggiornato");
+    }
+
+    function addWarmupItem() {
+      const title = document.getElementById("newWarmTitle").value.trim();
+      const detail = document.getElementById("newWarmDetail").value.trim();
+      if (!title) {
+        showToast("Inserisci il titolo dello step");
+        return;
+      }
+      const day = state.program[state.selectedDay];
+      if (!Array.isArray(day.warmup)) day.warmup = [];
+      day.warmup.push({ title, detail: detail || "1-2 serie leggere" });
+      document.getElementById("newWarmTitle").value = "";
+      document.getElementById("newWarmDetail").value = "";
+      saveState();
+      renderSettings();
+      showToast("Step riscaldamento aggiunto");
+    }
+
+    function removeWarmupItem(idx) {
+      const day = state.program[state.selectedDay];
+      day.warmup.splice(idx, 1);
+      saveState();
+      renderSettings();
+      showToast("Step rimosso");
     }
 
     function moveExercise(idx, dir) {
@@ -2860,6 +3048,13 @@
       if (activeTab === "workout") renderWorkout();
     }
 
+    function toggleEditModeFields() {
+      const mode = document.getElementById("editExMode").value;
+      document.getElementById("editSetsWrap").classList.toggle("hidden", mode === "topset");
+      document.getElementById("editBackoffWrap").classList.toggle("hidden", mode !== "topset");
+      document.getElementById("editExRepsLbl").textContent = mode === "topset" ? "Rep Back-off" : "Target rep";
+    }
+
     function openEditExerciseModal(idx) {
       const day = state.program[state.selectedDay];
       const ex = day.exercises[idx];
@@ -2869,9 +3064,12 @@
       document.getElementById("editExName").value = ex.name || "";
       document.getElementById("editExMode").value = ex.mode || "std";
       document.getElementById("editExSets").value = ex.sets || 2;
-      document.getElementById("editExReps").value = ex.targetReps || "10-12";
+      document.getElementById("editExBackoffPct").value = Math.round((ex.backoffDrop || 0.135) * 1000) / 10;
+      document.getElementById("editExReps").value = ex.mode === "topset" ? (ex.backoffTarget || "9-12") : (ex.targetReps || "10-12");
       document.getElementById("editExRest").value = ex.restSec || 90;
       document.getElementById("editExNote").value = ex.note || "";
+      document.getElementById("editExResetDraft").checked = false;
+      toggleEditModeFields();
       document.getElementById("editExModal").classList.add("open");
     }
 
@@ -2890,11 +3088,23 @@
       ex.name = name;
       ex.mode = document.getElementById("editExMode").value;
       ex.sets = Math.max(1, Math.min(6, parseInt(document.getElementById("editExSets").value, 10) || 2));
-      ex.targetReps = document.getElementById("editExReps").value.trim() || "10-12";
+      const pctVal = parseFloat(String(document.getElementById("editExBackoffPct").value).replace(",", "."));
+      if (!isNaN(pctVal) && pctVal >= 5 && pctVal <= 30) {
+        ex.backoffDrop = Math.round(pctVal * 10) / 1000;
+      }
+      const repStr = document.getElementById("editExReps").value.trim() || "10-12";
+      if (ex.mode === "topset") {
+        ex.backoffTarget = repStr;
+      } else {
+        ex.targetReps = repStr;
+      }
       ex.restSec = Math.max(15, parseInt(document.getElementById("editExRest").value, 10) || 90);
       ex.restLabel = formatRestLabel(ex.restSec);
       ex.note = document.getElementById("editExNote").value.trim();
 
+      if (document.getElementById("editExResetDraft").checked) {
+        delete state.draft[ex.id];
+      }
       ensureDraftForExercise(ex);
       saveState();
       document.getElementById("editExModal").classList.remove("open");
@@ -3002,6 +3212,7 @@
       state.program = JSON.parse(JSON.stringify(p.program));
       state.draft = {};
       saveState();
+      refreshDayHeaders();
       selectDay(0);
       showToast(`Caricata "${p.name}"`);
     }
@@ -3020,7 +3231,7 @@
       const ex = found.ex;
 
       document.getElementById("modalExTitle").textContent = ex.name;
-      const logs = state.history[exId] || [];
+      const logs = getSortedHistoryLogs(exId);
       const stats = getExercisePRStats(exId);
       const prCardsEl = document.getElementById("modalPrCards");
       const trendEl = document.getElementById("modalTrendChart");
@@ -3090,7 +3301,7 @@
             </div>
             <div class="hist-right">
               <span class="hist-vol">${vol} kg</span>
-              <button class="mini-act-btn del" onclick="deleteExerciseHistoryLog('${exId}', ${logIdx})">✕</button>
+              <button class="mini-act-btn del" onclick="deleteExerciseHistoryLog('${exId}', ${entry.ts || 0}, ${logIdx})">✕</button>
             </div>
           `;
           list.appendChild(item);
@@ -3224,6 +3435,7 @@
             if (!Array.isArray(parsed.presets)) parsed.presets = [];
             state = parsed;
             saveState();
+            refreshDayHeaders();
             selectDay(state.selectedDay || 0);
             showToast("Backup ripristinato");
           } else {
@@ -3241,11 +3453,13 @@
       state.program = JSON.parse(JSON.stringify(DEFAULT_PROGRAM));
       state.draft = {};
       saveState();
+      refreshDayHeaders();
       selectDay(0);
       showToast("Scheda ripristinata");
     }
 
     function renderAll() {
+      refreshDayHeaders();
       updateProgressPill();
       if (activeTab === "workout") renderWorkout();
       if (activeTab === "history") renderHistoryTab();
@@ -3253,6 +3467,7 @@
       if (activeTab === "settings") renderSettings();
     }
 
+    refreshDayHeaders();
     selectDay(state.selectedDay || 0);
   </script>
 </body>
