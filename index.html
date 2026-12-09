@@ -11,27 +11,26 @@
   <style>
     :root {
       --bg: #000000;
-      --surface: #1C1C1E;
-      --surface-2: #2C2C2E;
-      --surface-3: #3A3A3C;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #FFFFFF;
+      --surface: #141416;
+      --surface-2: #1E1E22;
+      --surface-3: #2A2A30;
+      --border: rgba(255, 255, 255, 0.07);
+      --text: #F5F5F7;
       --text-sec: #8E8E93;
-      --text-ter: #636366;
+      --text-ter: #5C5C62;
       --accent: #0A84FF;
-      --accent-soft: rgba(10, 132, 255, 0.16);
+      --accent-soft: rgba(10, 132, 255, 0.14);
       --green: #30D158;
-      --green-soft: rgba(48, 209, 88, 0.16);
+      --green-soft: rgba(48, 209, 88, 0.14);
       --orange: #FF9F0A;
-      --orange-soft: rgba(255, 159, 10, 0.16);
+      --orange-soft: rgba(255, 159, 10, 0.14);
       --pink: #FF375F;
-      --pink-soft: rgba(255, 55, 95, 0.16);
+      --pink-soft: rgba(255, 55, 95, 0.14);
       --gold: #FFD60A;
-      --gold-soft: rgba(255, 214, 10, 0.18);
-      --purple: #BF5AF2;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --gold-soft: rgba(255, 214, 10, 0.15);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
       --safe-top: env(safe-area-inset-top, 16px);
       --safe-bottom: env(safe-area-inset-bottom, 16px);
     }
@@ -57,18 +56,18 @@
     }
 
     body {
-      padding-bottom: calc(165px + var(--safe-bottom));
+      padding-bottom: calc(150px + var(--safe-bottom));
     }
 
-    /* HEADER STILE iOS LARGE TITLE + GLASS */
+    /* HEADER MINIMAL GLASS */
     .header {
       position: sticky;
       top: 0;
       z-index: 40;
-      padding: calc(var(--safe-top) + 10px) 18px 12px;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      padding: calc(var(--safe-top) + 8px) 16px 10px;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
       border-bottom: 0.5px solid var(--border);
     }
 
@@ -76,76 +75,52 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #0A84FF 0%, #5E5CE6 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.5px;
-      box-shadow: 0 4px 14px rgba(10, 132, 255, 0.35);
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(10, 132, 255, 0.7);
     }
 
     .brand-title {
-      font-size: 26px;
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: -0.6px;
+      letter-spacing: -0.5px;
     }
 
-    .header-pills {
+    .header-meta {
       display: flex;
       align-items: center;
-      gap: 6px;
-    }
-
-    .progress-pill {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--surface);
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 0.5px solid var(--border);
+      gap: 10px;
       font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
+      font-weight: 600;
+      color: var(--text-sec);
       font-variant-numeric: tabular-nums;
     }
 
-    .progress-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      transition: background 0.25s ease;
+    .header-meta strong {
+      color: var(--text);
+      font-weight: 700;
     }
 
-    .progress-dot.done {
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-    }
-
-    /* SEGMENTED CONTROL iOS */
+    /* DAY PILLS */
     .segmented {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       background: var(--surface);
       padding: 3px;
-      border-radius: 12px;
+      border-radius: 11px;
       border: 0.5px solid var(--border);
       gap: 3px;
     }
@@ -155,24 +130,12 @@
       background: transparent;
       color: var(--text-sec);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 8px 4px;
-      border-radius: 9px;
+      padding: 7px 6px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1.15;
-    }
-
-    .seg-btn span.sub {
-      font-size: 10px;
-      font-weight: 500;
-      opacity: 0.75;
-      margin-top: 2px;
-      max-width: 96px;
+      transition: all 0.18s ease;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -181,7 +144,25 @@
     .seg-btn.active {
       background: var(--surface-3);
       color: var(--text);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .progress-track {
+      height: 2px;
+      background: rgba(255, 255, 255, 0.06);
+      margin-top: 10px;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .progress-fill.done {
+      background: var(--green);
     }
 
     /* CONTAINER */
@@ -191,65 +172,62 @@
       padding: 14px 16px 24px;
     }
 
-    /* SESSION BANNER */
+    /* SESSION HEADER ROW */
     .session-bar {
-      background: var(--surface);
-      border: 0.5px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      padding: 4px 2px 14px;
     }
 
     .session-info h2 {
       margin: 0;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.35px;
     }
 
     .session-info p {
-      margin: 3px 0 0;
+      margin: 2px 0 0;
       font-size: 12.5px;
       color: var(--text-sec);
     }
 
     .btn-finish {
       border: none;
-      background: var(--green-soft);
-      color: var(--green);
+      background: var(--accent);
+      color: #fff;
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      padding: 9px 14px;
+      padding: 9px 15px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.1s ease, background 0.2s ease;
+      transition: opacity 0.15s ease, transform 0.1s ease;
     }
 
     .btn-finish:active {
-      transform: scale(0.95);
+      transform: scale(0.96);
+      opacity: 0.9;
     }
 
-    /* EXERCISE CARD */
+    /* MODERN EXERCISE CARD (HEVY STYLE) */
     .ex-card {
       background: var(--surface);
       border: 0.5px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 14px;
-      transition: border-color 0.25s ease, opacity 0.25s ease;
+      padding: 14px 14px 12px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease;
     }
 
     .ex-card.completed {
-      border-color: rgba(48, 209, 88, 0.35);
+      border-color: rgba(48, 209, 88, 0.32);
     }
 
-    .ex-header {
+    .ex-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -257,335 +235,271 @@
       margin-bottom: 8px;
     }
 
-    .ex-title-wrap {
+    .ex-title-area {
       flex: 1;
+      min-width: 0;
       cursor: pointer;
     }
 
     .ex-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.25px;
+      color: var(--text);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .ex-title .chevron {
+    .ex-title .chev {
       color: var(--text-ter);
       font-size: 14px;
-      font-weight: 600;
     }
 
-    .ex-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 7px;
-      letter-spacing: 0.1px;
-    }
-
-    .badge-top {
-      background: var(--pink-soft);
-      color: var(--pink);
-    }
-
-    .badge-std {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .badge-rest {
-      background: var(--surface-2);
+    .ex-subline {
+      font-size: 12px;
       color: var(--text-sec);
-    }
-
-    .badge-up {
-      background: var(--green-soft);
-      color: var(--green);
-      cursor: pointer;
-    }
-
-    .badge-pr {
-      background: var(--gold-soft);
-      color: var(--gold);
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .ex-note {
-      font-size: 12.5px;
-      color: var(--text-sec);
-      background: rgba(255, 255, 255, 0.03);
-      padding: 8px 10px;
-      border-radius: 10px;
-      margin: 8px 0 10px;
+      margin-top: 2px;
       line-height: 1.35;
     }
 
-    .next-target-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      padding: 8px 11px;
-      border-radius: 11px;
-      margin-bottom: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 0.5px solid rgba(10, 132, 255, 0.25);
-    }
-
-    .next-target-box.ready-up {
-      background: var(--green-soft);
-      color: var(--green);
-      border-color: rgba(48, 209, 88, 0.35);
-    }
-
-    .next-target-box span {
-      line-height: 1.3;
-    }
-
-    .next-target-box button {
-      border: none;
-      background: var(--green);
-      color: #000;
-      font-family: inherit;
+    .ex-pill {
       font-size: 11px;
-      font-weight: 800;
-      padding: 5px 9px;
-      border-radius: 7px;
-      cursor: pointer;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* SET ROWS */
-    .set-list {
+    .ex-pill.pr {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .ex-pill.up {
+      background: var(--green-soft);
+      color: var(--green);
+      cursor: pointer;
+    }
+
+    .ex-target-line {
       display: flex;
-      flex-direction: column;
-      gap: 9px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-sec);
+      padding: 6px 0 8px;
+      border-top: 0.5px solid var(--border);
+    }
+
+    .ex-target-line strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .ex-target-line.ready strong {
+      color: var(--green);
+    }
+
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .link-btn.green {
+      color: var(--green);
+    }
+
+    /* CLEAN TABLE GRID FOR SETS */
+    .set-grid-head {
+      display: grid;
+      grid-template-columns: 44px 1fr 78px 70px 38px;
+      gap: 6px;
+      align-items: center;
+      padding: 6px 4px 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--text-ter);
+      border-top: 0.5px solid var(--border);
+    }
+
+    .set-grid-head span:nth-child(3),
+    .set-grid-head span:nth-child(4),
+    .set-grid-head span:nth-child(5) {
+      text-align: center;
     }
 
     .set-row {
-      background: var(--surface-2);
-      border-radius: var(--radius-md);
-      padding: 10px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
+      display: grid;
+      grid-template-columns: 44px 1fr 78px 70px 38px;
+      gap: 6px;
+      align-items: center;
+      padding: 5px 4px;
+      border-radius: 10px;
+      transition: background 0.18s ease;
     }
 
     .set-row.done {
-      background: rgba(48, 209, 88, 0.09);
-      border-color: rgba(48, 209, 88, 0.35);
+      background: rgba(48, 209, 88, 0.08);
     }
 
     .set-row.pr-hit {
-      border-color: rgba(255, 214, 10, 0.55);
-      box-shadow: 0 0 0 1px rgba(255, 214, 10, 0.15);
+      background: rgba(255, 214, 10, 0.09);
     }
 
-    .set-top-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
+    .set-tag {
       font-size: 12px;
-      flex-wrap: wrap;
-    }
-
-    .set-label {
       font-weight: 700;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .set-label .target-tag {
-      font-weight: 600;
       color: var(--text-sec);
-      font-size: 11.5px;
-    }
-
-    .set-prev {
-      color: var(--text-sec);
-      font-size: 11.5px;
-      font-weight: 500;
-    }
-
-    .set-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr 46px;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .stepper {
-      background: var(--surface);
-      border-radius: 11px;
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 0.5px solid var(--border);
-    }
-
-    .step-btn {
-      width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 8px;
+      text-align: center;
       background: var(--surface-2);
-      color: var(--text);
+      padding: 6px 0;
+      border-radius: 8px;
+    }
+
+    .set-tag.top {
+      color: var(--pink);
+      background: var(--pink-soft);
+    }
+
+    .set-tag.back {
+      color: var(--orange);
+      background: var(--orange-soft);
+    }
+
+    .set-prev-cell {
+      font-size: 12px;
+      color: var(--text-sec);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .set-prev-cell .pr-mini {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .cell-input-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--surface-2);
+      border-radius: 9px;
+      border: 0.5px solid var(--border);
+      height: 36px;
+      padding: 0 2px;
+    }
+
+    .cell-input-wrap:focus-within {
+      border-color: var(--accent);
+      background: rgba(10, 132, 255, 0.1);
+    }
+
+    .mini-step {
+      width: 20px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--text-ter);
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 0;
       flex-shrink: 0;
-      transition: transform 0.08s ease, background 0.15s ease;
     }
 
-    .step-btn:active {
-      transform: scale(0.9);
-      background: var(--surface-3);
+    .mini-step:active {
+      color: var(--text);
     }
 
-    .step-val {
-      text-align: center;
-      line-height: 1.1;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .step-val strong {
-      display: block;
-      font-size: 16px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .kg-input {
+    .num-input {
       width: 100%;
-      max-width: 62px;
+      min-width: 0;
       background: transparent;
       border: none;
-      border-bottom: 1.5px dashed rgba(255, 255, 255, 0.25);
       color: var(--text);
       font-family: inherit;
-      font-size: 16px;
-      font-weight: 800;
+      font-size: 14.5px;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       text-align: center;
-      padding: 0 2px 1px;
-      margin: 0 auto;
-      display: block;
+      padding: 0;
       outline: none;
-      border-radius: 4px;
       -moz-appearance: textfield;
     }
 
-    .kg-input::-webkit-outer-spin-button,
-    .kg-input::-webkit-inner-spin-button {
+    .num-input::-webkit-outer-spin-button,
+    .num-input::-webkit-inner-spin-button {
       -webkit-appearance: none;
       margin: 0;
     }
 
-    .kg-input:focus {
-      border-bottom-color: var(--accent);
-      background: rgba(10, 132, 255, 0.12);
-    }
-
-    .step-val span {
-      font-size: 10px;
-      color: var(--text-sec);
-      font-weight: 600;
-      text-transform: uppercase;
-      display: block;
-      margin-top: 2px;
-    }
-
     .check-btn {
-      width: 46px;
-      height: 42px;
+      width: 36px;
+      height: 36px;
       border: none;
-      border-radius: 12px;
-      background: var(--surface-3);
-      color: var(--text-sec);
-      font-size: 18px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      color: var(--text-ter);
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.18s cubic-bezier(0.25, 0.8, 0.25, 1);
+      margin: 0 auto;
+      transition: all 0.15s ease;
     }
 
     .check-btn:active {
-      transform: scale(0.9);
+      transform: scale(0.92);
     }
 
     .set-row.done .check-btn {
       background: var(--green);
       color: #000000;
-      box-shadow: 0 3px 12px rgba(48, 209, 88, 0.4);
     }
 
-    .backoff-hint {
+    .backoff-inline {
+      grid-column: 1 / -1;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 11.5px;
       color: var(--orange);
-      background: var(--orange-soft);
-      padding: 6px 10px;
-      border-radius: 9px;
-      font-weight: 600;
-    }
-
-    .backoff-hint button {
-      border: none;
-      background: var(--orange);
-      color: #000;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 6px;
-      cursor: pointer;
+      padding: 3px 6px 2px;
     }
 
     /* DYNAMIC ISLAND TIMER */
     .timer-island {
       position: fixed;
       left: 50%;
-      bottom: calc(88px + var(--safe-bottom));
+      bottom: calc(82px + var(--safe-bottom));
       transform: translateX(-50%) translateY(200px);
       opacity: 0;
       pointer-events: none;
       width: calc(100% - 32px);
-      max-width: 440px;
-      background: rgba(28, 28, 30, 0.96);
+      max-width: 420px;
+      background: rgba(24, 24, 28, 0.96);
       backdrop-filter: saturate(180%) blur(24px);
       -webkit-backdrop-filter: saturate(180%) blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 0.5px solid rgba(255, 255, 255, 0.14);
       border-radius: 999px;
       padding: 8px 12px 8px 18px;
       display: flex;
@@ -594,7 +508,7 @@
       gap: 10px;
       box-shadow: 0 12px 34px rgba(0, 0, 0, 0.75);
       z-index: 60;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
     }
 
     .timer-island.visible {
@@ -605,7 +519,7 @@
 
     .timer-island.finished {
       border-color: var(--green);
-      background: rgba(24, 46, 30, 0.96);
+      background: rgba(20, 42, 26, 0.96);
     }
 
     .timer-left {
@@ -616,11 +530,10 @@
     }
 
     .timer-clock {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--accent);
-      letter-spacing: -0.5px;
     }
 
     .timer-island.finished .timer-clock {
@@ -631,7 +544,7 @@
       font-size: 12px;
       color: var(--text-sec);
       font-weight: 600;
-      max-width: 140px;
+      max-width: 145px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -651,28 +564,28 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
-      padding: 7px 10px;
+      padding: 6px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
 
     .t-btn.close {
-      background: rgba(255, 55, 95, 0.22);
+      background: var(--pink-soft);
       color: var(--pink);
     }
 
-    /* BOTTOM TAB BAR iOS */
+    /* BOTTOM TAB BAR */
     .tab-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 75;
-      background: rgba(18, 18, 20, 0.95);
+      background: rgba(14, 14, 16, 0.94);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-top: 0.5px solid var(--border);
-      padding: 9px 8px calc(9px + var(--safe-bottom));
+      padding: 8px 8px calc(8px + var(--safe-bottom));
       display: flex;
       justify-content: space-around;
       align-items: center;
@@ -683,7 +596,7 @@
       min-width: 0;
       border: none;
       background: transparent;
-      color: var(--text-sec);
+      color: var(--text-ter);
       font-family: inherit;
       display: flex;
       flex-direction: column;
@@ -694,6 +607,7 @@
       font-weight: 600;
       cursor: pointer;
       padding: 2px 0;
+      transition: color 0.15s ease;
     }
 
     .tab-item svg {
@@ -701,7 +615,7 @@
       height: 21px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2;
+      stroke-width: 1.9;
       stroke-linecap: round;
       stroke-linejoin: round;
       flex-shrink: 0;
@@ -711,28 +625,77 @@
       color: var(--accent);
     }
 
-    /* VIEWS */
+    /* CARDS & ACCORDION IN SETTINGS */
     .section-card {
       background: var(--surface);
       border: 0.5px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
     }
 
     .section-card h3 {
-      margin: 0 0 6px;
-      font-size: 17px;
+      margin: 0 0 4px;
+      font-size: 16px;
       font-weight: 700;
     }
 
     .section-card p.desc {
       margin: 0 0 12px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-sec);
       line-height: 1.4;
     }
 
+    details.acc-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    details.acc-card summary {
+      list-style: none;
+      padding: 15px 16px;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.acc-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.acc-card summary .acc-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-sec);
+      margin-left: auto;
+      margin-right: 10px;
+    }
+
+    details.acc-card summary::after {
+      content: "›";
+      font-size: 17px;
+      color: var(--text-ter);
+      transition: transform 0.2s ease;
+    }
+
+    details.acc-card[open] summary::after {
+      transform: rotate(90deg);
+    }
+
+    .acc-body {
+      padding: 0 16px 16px;
+      border-top: 0.5px solid var(--border);
+      padding-top: 13px;
+    }
+
+    /* HISTORY & PR STYLES */
     .chip-row {
       display: flex;
       gap: 6px;
@@ -752,25 +715,22 @@
       color: var(--text-sec);
       font-family: inherit;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
     }
 
     .filter-chip.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+      background: var(--text);
+      color: #000;
+      border-color: var(--text);
     }
 
     .pr-board-row {
-      background: var(--surface-2);
-      border-radius: 13px;
-      padding: 11px 12px;
-      margin-bottom: 8px;
+      padding: 11px 4px;
+      border-bottom: 0.5px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -778,14 +738,15 @@
       cursor: pointer;
     }
 
-    .pr-board-row:active {
-      opacity: 0.85;
+    .pr-board-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
     }
 
     .pr-board-name {
       font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 3px;
+      font-weight: 600;
+      margin-bottom: 2px;
     }
 
     .pr-board-sub {
@@ -799,23 +760,22 @@
     }
 
     .pr-board-kg {
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 14.5px;
+      font-weight: 700;
       color: var(--gold);
     }
 
     .pr-board-1rm {
       font-size: 11px;
       color: var(--text-sec);
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .session-log-card {
       background: var(--surface-2);
-      border-radius: 14px;
-      padding: 12px 13px;
-      margin-bottom: 9px;
-      border: 0.5px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
       cursor: pointer;
     }
 
@@ -827,23 +787,23 @@
     }
 
     .session-log-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
     }
 
     .session-log-meta {
       font-size: 11.5px;
       color: var(--text-sec);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .session-log-details {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 9px;
+      padding-top: 9px;
       border-top: 0.5px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       font-size: 12.5px;
     }
 
@@ -854,6 +814,7 @@
       gap: 8px;
     }
 
+    /* WARMUP */
     .warm-item {
       display: flex;
       align-items: center;
@@ -863,22 +824,21 @@
       border-radius: 12px;
       margin-bottom: 8px;
       cursor: pointer;
-      transition: opacity 0.2s ease;
     }
 
     .warm-item.checked {
-      opacity: 0.55;
+      opacity: 0.45;
     }
 
     .warm-check {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
-      border: 2px solid var(--accent);
+      border: 1.8px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       color: #000;
       flex-shrink: 0;
@@ -890,7 +850,7 @@
 
     .warm-text strong {
       display: block;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .warm-text span {
@@ -902,7 +862,6 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 10px;
     }
 
     .ramp-box {
@@ -915,7 +874,7 @@
     .ramp-box .pct {
       font-size: 15px;
       font-weight: 800;
-      color: var(--orange);
+      color: var(--accent);
     }
 
     .ramp-box .reps {
@@ -930,17 +889,17 @@
       margin-top: 2px;
     }
 
-    /* ACTION BUTTONS */
+    /* BUTTONS & FORMS */
     .ios-btn {
       width: 100%;
       border: none;
-      border-radius: 13px;
-      padding: 13px 16px;
+      border-radius: 12px;
+      padding: 12px 15px;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -962,7 +921,6 @@
       color: var(--pink);
     }
 
-    /* FORM INPUTS */
     .form-grid {
       display: flex;
       flex-direction: column;
@@ -984,8 +942,8 @@
       color: var(--text);
       font-family: inherit;
       font-size: 14px;
-      padding: 11px 12px;
-      border-radius: 11px;
+      padding: 10px 12px;
+      border-radius: 10px;
       outline: none;
     }
 
@@ -1000,11 +958,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: var(--surface-2);
-      padding: 10px 12px;
-      border-radius: 11px;
-      margin-bottom: 7px;
+      padding: 10px 2px;
+      border-bottom: 0.5px solid var(--border);
       font-size: 13.5px;
+    }
+
+    .manage-ex-row:last-child {
+      border-bottom: none;
     }
 
     .manage-ex-actions {
@@ -1016,7 +976,7 @@
 
     .mini-act-btn {
       border: none;
-      background: var(--surface-3);
+      background: var(--surface-2);
       color: var(--text);
       font-family: inherit;
       font-size: 11.5px;
@@ -1038,8 +998,8 @@
 
     .preset-row {
       background: var(--surface-2);
-      border-radius: 12px;
-      padding: 11px 12px;
+      border-radius: 11px;
+      padding: 10px 12px;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
@@ -1053,11 +1013,11 @@
       flex-shrink: 0;
     }
 
-    /* MODAL */
+    /* MODALS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       z-index: 80;
@@ -1074,17 +1034,17 @@
       width: 100%;
       max-width: 540px;
       background: var(--surface);
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      padding: 18px 18px calc(24px + var(--safe-bottom));
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 16px 18px calc(24px + var(--safe-bottom));
       border-top: 0.5px solid var(--border);
       max-height: 84vh;
       overflow-y: auto;
     }
 
     .sheet-handle {
-      width: 38px;
-      height: 5px;
+      width: 36px;
+      height: 4px;
       background: var(--surface-3);
       border-radius: 999px;
       margin: 0 auto 14px;
@@ -1099,19 +1059,17 @@
 
     .pr-box {
       background: var(--surface-2);
-      border: 0.5px solid var(--border);
-      border-radius: 13px;
+      border-radius: 12px;
       padding: 10px 8px;
       text-align: center;
     }
 
     .pr-box.gold {
       background: var(--gold-soft);
-      border-color: rgba(255, 214, 10, 0.35);
     }
 
     .pr-box .pr-k {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--text-sec);
@@ -1139,7 +1097,7 @@
       display: flex;
       align-items: flex-end;
       gap: 6px;
-      height: 60px;
+      height: 58px;
       background: var(--surface-2);
       padding: 10px 10px 6px;
       border-radius: 12px;
@@ -1158,11 +1116,10 @@
 
     .trend-bar-fill {
       width: 100%;
-      max-width: 26px;
+      max-width: 24px;
       background: var(--accent);
-      border-radius: 5px 5px 2px 2px;
+      border-radius: 4px 4px 2px 2px;
       min-height: 6px;
-      transition: height 0.25s ease;
     }
 
     .trend-bar-col:last-child .trend-bar-fill {
@@ -1177,14 +1134,14 @@
 
     .hist-item {
       background: var(--surface-2);
-      border-radius: 12px;
-      padding: 11px 13px;
-      margin-bottom: 8px;
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
     .hist-right {
@@ -1200,14 +1157,13 @@
       color: var(--text-sec);
       background: var(--surface);
       padding: 4px 8px;
-      border-radius: 8px;
+      border-radius: 7px;
       white-space: nowrap;
     }
 
     .recap-pr-row {
       background: var(--gold-soft);
-      border: 0.5px solid rgba(255, 214, 10, 0.35);
-      border-radius: 12px;
+      border-radius: 11px;
       padding: 10px 12px;
       margin-bottom: 8px;
       display: flex;
@@ -1222,19 +1178,19 @@
 
     .toast {
       position: fixed;
-      top: calc(var(--safe-top) + 12px);
+      top: calc(var(--safe-top) + 10px);
       left: 50%;
       transform: translateX(-50%) translateY(-120px);
-      background: rgba(44, 44, 46, 0.95);
+      background: rgba(36, 36, 40, 0.96);
       color: #fff;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 999px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      border: 0.5px solid rgba(255, 255, 255, 0.15);
+      border: 0.5px solid rgba(255, 255, 255, 0.12);
       z-index: 100;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       white-space: nowrap;
     }
 
@@ -1255,33 +1211,23 @@
   <header class="header">
     <div class="header-top">
       <div class="brand">
-        <div class="brand-icon">SF</div>
+        <span class="brand-dot"></span>
         <div class="brand-title">SetFlow</div>
       </div>
-      <div class="header-pills">
-        <div id="sessionClockPill" class="progress-pill hidden" style="color:var(--text-sec);">
-          <span id="sessionClockText">00:00</span>
-        </div>
-        <div class="progress-pill">
-          <span id="progressDot" class="progress-dot"></span>
-          <span id="progressText">0 / 0 serie</span>
-        </div>
+      <div class="header-meta">
+        <span id="sessionClockPill" class="hidden"><span id="sessionClockText">00:00</span> ·</span>
+        <span><strong id="progressText">0/0</strong> serie</span>
       </div>
     </div>
 
     <div class="segmented" id="daySelector">
-      <button class="seg-btn active" data-day="0" onclick="selectDay(0)">
-        Giorno 1
-        <span class="sub" id="segSub0">Upper A</span>
-      </button>
-      <button class="seg-btn" data-day="1" onclick="selectDay(1)">
-        Giorno 2
-        <span class="sub" id="segSub1">Braccia & Lower</span>
-      </button>
-      <button class="seg-btn" data-day="2" onclick="selectDay(2)">
-        Giorno 3
-        <span class="sub" id="segSub2">Upper B</span>
-      </button>
+      <button class="seg-btn active" data-day="0" onclick="selectDay(0)" id="segBtn0">Upper A</button>
+      <button class="seg-btn" data-day="1" onclick="selectDay(1)" id="segBtn1">Braccia & Lower</button>
+      <button class="seg-btn" data-day="2" onclick="selectDay(2)" id="segBtn2">Upper B</button>
+    </div>
+
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
     </div>
   </header>
 
@@ -1292,7 +1238,7 @@
         <h2 id="dayTitle">Upper A — Spinta & Tirata</h2>
         <p id="daySubtitle">Top Set 6-8 rep · Back-off -12/15% (2.5 kg)</p>
       </div>
-      <button class="btn-finish" onclick="finishSession()">Chiudi Seduta</button>
+      <button class="btn-finish" onclick="finishSession()">Fine</button>
     </div>
 
     <div id="exerciseList"></div>
@@ -1304,26 +1250,24 @@
 
     <div class="section-card">
       <h3>Andamento Esercizio</h3>
-      <p class="desc">Seleziona un esercizio per vedere progressione e grafico dei carichi.</p>
+      <p class="desc">Progressione carichi nelle ultime sedute.</p>
       <select id="historyExSelect" class="ios-select" style="margin-bottom:12px;" onchange="renderHistoryExerciseDetail()"></select>
       <div id="historyExDetail"></div>
     </div>
 
     <div class="section-card">
-      <h3>Bacheca Record Personali (PR)</h3>
-      <p class="desc">Tocca un esercizio per aprire il dettaglio completo delle serie.</p>
+      <h3>Record Personali (PR)</h3>
       <div class="chip-row" id="prDayFilters">
         <button class="filter-chip active" data-filter="all" onclick="setPrFilter('all')">Tutti</button>
-        <button class="filter-chip" data-filter="0" onclick="setPrFilter('0')">Giorno 1</button>
-        <button class="filter-chip" data-filter="1" onclick="setPrFilter('1')">Giorno 2</button>
-        <button class="filter-chip" data-filter="2" onclick="setPrFilter('2')">Giorno 3</button>
+        <button class="filter-chip" data-filter="0" onclick="setPrFilter('0')">Upper A</button>
+        <button class="filter-chip" data-filter="1" onclick="setPrFilter('1')">Braccia & Lower</button>
+        <button class="filter-chip" data-filter="2" onclick="setPrFilter('2')">Upper B</button>
       </div>
       <div id="prBoardList"></div>
     </div>
 
     <div class="section-card">
       <h3>Diario Sedute</h3>
-      <p class="desc">Tutte le sessioni registrate in ordine cronologico (tocca per espandere).</p>
       <div id="sessionLogList"></div>
     </div>
   </section>
@@ -1331,21 +1275,21 @@
   <!-- TAB 3: RISCALDAMENTO -->
   <section id="view-warmup" class="container hidden">
     <div class="section-card">
-      <h3>1. Avvicinamento ai Top Set</h3>
-      <p class="desc">Esegui 2–3 serie leggere a salire prima di ogni <strong>Top Set</strong> senza generare fatica (RIR 4+).</p>
+      <h3>Avvicinamento ai Top Set</h3>
+      <p class="desc">2–3 serie leggere a salire senza accumulare fatica (RIR 4+).</p>
       <div class="ramp-grid">
         <div class="ramp-box">
-          <div class="pct">~50%</div>
+          <div class="pct">50%</div>
           <div class="reps">6–8 rep</div>
           <div class="rec">Rec. 60"</div>
         </div>
         <div class="ramp-box">
-          <div class="pct">~70%</div>
+          <div class="pct">70%</div>
           <div class="reps">3–4 rep</div>
           <div class="rec">Rec. 90"</div>
         </div>
         <div class="ramp-box">
-          <div class="pct">~85%</div>
+          <div class="pct">85%</div>
           <div class="reps">1–2 rep</div>
           <div class="rec">Rec. 2'</div>
         </div>
@@ -1353,91 +1297,110 @@
     </div>
 
     <div class="section-card">
-      <h3 id="warmupDayTitle">2. Attivazione Rapida — Upper A</h3>
-      <p class="desc">Checklist opzionale da 3–4 minuti prima di iniziare.</p>
+      <h3 id="warmupDayTitle">Attivazione — Upper A</h3>
+      <p class="desc">Checklist rapida da 3–4 minuti.</p>
       <div id="warmupChecklist"></div>
       <button class="ios-btn secondary" style="margin-top:8px; margin-bottom:0;" onclick="resetWarmup()">Azzera spunte</button>
     </div>
   </section>
 
-  <!-- TAB 4: SCHEDA & BACKUP -->
+  <!-- TAB 4: IMPOSTAZIONI (ORDINATE A FISARMONICA) -->
   <section id="view-settings" class="container hidden">
-    <div class="section-card">
-      <h3>Impostazioni Giorno Corrente</h3>
-      <p class="desc">Rinomina il giorno selezionato in alto e personalizza il suo sottotitolo.</p>
-      <div class="form-grid">
-        <div>
-          <label class="field-lbl" for="editDayShortInput">Etichetta tab (es. Upper A)</label>
-          <input id="editDayShortInput" class="ios-input" />
-        </div>
-        <div>
-          <label class="field-lbl" for="editDayTitleInput">Titolo completo seduta</label>
-          <input id="editDayTitleInput" class="ios-input" />
-        </div>
-        <div>
-          <label class="field-lbl" for="editDaySubInput">Sottotitolo / Note generali</label>
-          <input id="editDaySubInput" class="ios-input" />
-        </div>
-        <button class="ios-btn secondary" style="margin-bottom:0;" onclick="saveDayMetadata()">Salva Nome Giorno</button>
+    <details class="acc-card" open>
+      <summary>
+        <span>Esercizi del Giorno</span>
+        <span class="acc-sub" id="manageDaySub">Upper A</span>
+      </summary>
+      <div class="acc-body">
+        <div id="manageExerciseList"></div>
       </div>
-    </div>
+    </details>
 
-    <div class="section-card">
-      <h3>Aggiungi Esercizio al Giorno Corrente</h3>
-      <p class="desc">Personalizza la scheda senza toccare il codice.</p>
-      <div class="form-grid">
-        <input id="newExName" class="ios-input" placeholder="Nome esercizio (es. French Press Cavo)" />
-        <div class="form-row-2">
-          <select id="newExMode" class="ios-select">
-            <option value="std">Serie Standard (2-3 set)</option>
-            <option value="topset">Top Set + Back-off</option>
-          </select>
-          <input id="newExSets" type="number" class="ios-input" value="2" min="1" max="6" placeholder="N. Serie" />
+    <details class="acc-card">
+      <summary>
+        <span>Aggiungi Esercizio</span>
+        <span class="acc-sub">+ Nuovo</span>
+      </summary>
+      <div class="acc-body">
+        <div class="form-grid">
+          <input id="newExName" class="ios-input" placeholder="Nome esercizio (es. French Press Cavo)" />
+          <div class="form-row-2">
+            <select id="newExMode" class="ios-select">
+              <option value="std">Serie Standard</option>
+              <option value="topset">Top Set + Back-off</option>
+            </select>
+            <input id="newExSets" type="number" class="ios-input" value="2" min="1" max="6" placeholder="N. Serie" />
+          </div>
+          <div class="form-row-2">
+            <input id="newExReps" class="ios-input" value="10-12" placeholder="Rep target (es. 10-12)" />
+            <input id="newExRest" type="number" class="ios-input" value="90" step="15" placeholder="Recupero (sec)" />
+          </div>
+          <input id="newExNote" class="ios-input" placeholder="Nota tecnica (opzionale)" />
+          <button class="ios-btn primary" style="margin-bottom:0;" onclick="addExercise()">+ Aggiungi al Giorno</button>
         </div>
-        <div class="form-row-2">
-          <input id="newExReps" class="ios-input" value="10-12" placeholder="Rep target (es. 10-12)" />
-          <input id="newExRest" type="number" class="ios-input" value="90" step="15" placeholder="Recupero (sec)" />
+      </div>
+    </details>
+
+    <details class="acc-card">
+      <summary>
+        <span>Giorno & Riscaldamento</span>
+        <span class="acc-sub">Nomi e checklist</span>
+      </summary>
+      <div class="acc-body">
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div>
+            <label class="field-lbl" for="editDayShortInput">Nome breve tab</label>
+            <input id="editDayShortInput" class="ios-input" />
+          </div>
+          <div>
+            <label class="field-lbl" for="editDayTitleInput">Titolo completo seduta</label>
+            <input id="editDayTitleInput" class="ios-input" />
+          </div>
+          <div>
+            <label class="field-lbl" for="editDaySubInput">Sottotitolo</label>
+            <input id="editDaySubInput" class="ios-input" />
+          </div>
+          <button class="ios-btn secondary" style="margin-bottom:0;" onclick="saveDayMetadata()">Salva Nome Giorno</button>
         </div>
-        <input id="newExNote" class="ios-input" placeholder="Nota tecnica (opzionale)" />
-        <button class="ios-btn primary" onclick="addExercise()">+ Aggiungi Esercizio</button>
+
+        <label class="field-lbl">Step riscaldamento del giorno</label>
+        <div id="manageWarmupList" style="margin-bottom:10px;"></div>
+        <div class="form-grid">
+          <input id="newWarmTitle" class="ios-input" placeholder="Nuovo step (es. Mobilità spalle)" />
+          <input id="newWarmDetail" class="ios-input" placeholder="Dettaglio (es. 2×15 rep leggere)" />
+          <button class="ios-btn secondary" style="margin-bottom:0;" onclick="addWarmupItem()">+ Aggiungi Step</button>
+        </div>
       </div>
-    </div>
+    </details>
 
-    <div class="section-card">
-      <h3 id="manageDayTitle">Esercizi in questo Giorno</h3>
-      <p class="desc">Riordina con ↑/↓ oppure modifica nome, serie, back-off e note senza eliminare l'esercizio.</p>
-      <div id="manageExerciseList"></div>
-    </div>
-
-    <div class="section-card">
-      <h3>Riscaldamento di questo Giorno</h3>
-      <p class="desc">Personalizza i punti della checklist attivazione per il giorno corrente.</p>
-      <div id="manageWarmupList" style="margin-bottom:10px;"></div>
-      <div class="form-grid">
-        <input id="newWarmTitle" class="ios-input" placeholder="Titolo step (es. Mobilità spalle elastico)" />
-        <input id="newWarmDetail" class="ios-input" placeholder="Dettaglio (es. 2 serie da 15 rep)" />
-        <button class="ios-btn secondary" style="margin-bottom:0;" onclick="addWarmupItem()">+ Aggiungi Step Riscaldamento</button>
+    <details class="acc-card">
+      <summary>
+        <span>Memorial Schede</span>
+        <span class="acc-sub" id="presetsCountSub">0 salvate</span>
+      </summary>
+      <div class="acc-body">
+        <p class="desc">Salva varianti della scheda da tenere da parte e ricaricare quando vuoi.</p>
+        <div class="form-row-2" style="margin-bottom:10px;">
+          <input id="presetNameInput" class="ios-input" placeholder="Nome (es. Block 2)" />
+          <button class="ios-btn primary" style="margin-bottom:0;" onclick="savePreset()">Salva</button>
+        </div>
+        <div id="presetList"></div>
       </div>
-    </div>
+    </details>
 
-    <div class="section-card">
-      <h3>Memorial Schede</h3>
-      <p class="desc">Salva varianti della scheda da tenere da parte e richiamare in qualsiasi momento.</p>
-      <div class="form-row-2" style="margin-bottom:10px;">
-        <input id="presetNameInput" class="ios-input" placeholder="Nome scheda (es. Block 2)" />
-        <button class="ios-btn primary" style="margin-bottom:0;" onclick="savePreset()">Salva Scheda</button>
+    <details class="acc-card">
+      <summary>
+        <span>Backup & Ripristino</span>
+        <span class="acc-sub">JSON</span>
+      </summary>
+      <div class="acc-body">
+        <p class="desc">Esporta o importa tutti i dati (scheda, memorial, storico e PR).</p>
+        <button class="ios-btn secondary" onclick="exportData()">Esporta Backup JSON</button>
+        <button class="ios-btn secondary" onclick="document.getElementById('importFile').click()">Importa Backup JSON</button>
+        <input type="file" id="importFile" accept=".json" class="hidden" onchange="importData(event)" />
+        <button class="ios-btn danger" style="margin-bottom:0;" onclick="resetToDefault()">Ripristina Scheda Originale</button>
       </div>
-      <div id="presetList"></div>
-    </div>
-
-    <div class="section-card">
-      <h3>Backup & Ripristino Dati</h3>
-      <p class="desc">I carichi sono salvati istantaneamente sul telefono. Esporta un file JSON ogni tanto per sicurezza.</p>
-      <button class="ios-btn secondary" onclick="exportData()">Esporta Backup JSON</button>
-      <button class="ios-btn secondary" onclick="document.getElementById('importFile').click()">Importa Backup JSON</button>
-      <input type="file" id="importFile" accept=".json" class="hidden" onchange="importData(event)" />
-      <button class="ios-btn danger" onclick="resetToDefault()">Ripristina Scheda Originale</button>
-    </div>
+    </details>
   </section>
 
   <!-- DYNAMIC ISLAND TIMER -->
@@ -1468,7 +1431,7 @@
     </button>
     <button class="tab-item" data-tab="settings" onclick="switchTab('settings')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <span>Scheda</span>
+      <span>Impostazioni</span>
     </button>
   </nav>
 
@@ -1476,8 +1439,8 @@
   <div id="editExModal" class="modal-backdrop" onclick="closeModalBackdrop(event, 'editExModal')">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div>
-      <h3 style="margin:0 0 4px; font-size:19px;">Modifica Esercizio</h3>
-      <p style="margin:0 0 14px; font-size:12.5px; color:var(--text-sec);">Aggiorna nome, serie, back-off, target o nota senza perdere lo storico.</p>
+      <h3 style="margin:0 0 4px; font-size:18px;">Modifica Esercizio</h3>
+      <p style="margin:0 0 14px; font-size:12.5px; color:var(--text-sec);">Lo storico e i PR restano collegati automaticamente.</p>
       <input type="hidden" id="editExIdx" />
       <div class="form-grid">
         <div>
@@ -1516,8 +1479,8 @@
           <input id="editExNote" class="ios-input" />
         </div>
         <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
-          <input type="checkbox" id="editExResetDraft" style="width:18px; height:18px; accent-color:var(--accent);" />
-          <label for="editExResetDraft" style="font-size:12.5px; color:var(--text-sec);">Azzera le serie già impostate oggi per questo esercizio</label>
+          <input type="checkbox" id="editExResetDraft" style="width:17px; height:17px; accent-color:var(--accent);" />
+          <label for="editExResetDraft" style="font-size:12.5px; color:var(--text-sec);">Azzera le serie già impostate oggi</label>
         </div>
         <button class="ios-btn primary" style="margin-top:6px;" onclick="saveEditedExercise()">Salva Modifiche</button>
         <button class="ios-btn secondary" style="margin-bottom:0;" onclick="document.getElementById('editExModal').classList.remove('open')">Annulla</button>
@@ -1529,7 +1492,7 @@
   <div id="historyModal" class="modal-backdrop" onclick="closeModalBackdrop(event, 'historyModal')">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div>
-      <h3 id="modalExTitle" style="margin:0 0 4px; font-size:19px;">Storico</h3>
+      <h3 id="modalExTitle" style="margin:0 0 4px; font-size:18px;">Storico</h3>
       <p id="modalExSub" style="margin:0 0 12px; font-size:12.5px; color:var(--text-sec);">Record personali e andamento sedute</p>
       <div id="modalPrCards"></div>
       <div id="modalTrendChart"></div>
@@ -1542,10 +1505,10 @@
   <div id="recapModal" class="modal-backdrop" onclick="closeModalBackdrop(event, 'recapModal')">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div>
-      <h3 id="recapTitle" style="margin:0 0 4px; font-size:20px;">Seduta Completata</h3>
+      <h3 id="recapTitle" style="margin:0 0 4px; font-size:19px;">Seduta Completata</h3>
       <p id="recapSubtitle" style="margin:0 0 14px; font-size:12.5px; color:var(--text-sec);">Riepilogo carichi e record personali</p>
       <div id="recapBody"></div>
-      <button class="ios-btn primary" style="margin-top:12px; margin-bottom:0;" onclick="document.getElementById('recapModal').classList.remove('open')">Ottimo, chiudi</button>
+      <button class="ios-btn primary" style="margin-top:12px; margin-bottom:0;" onclick="document.getElementById('recapModal').classList.remove('open')">Chiudi</button>
     </div>
   </div>
 
@@ -1894,13 +1857,13 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(t._to);
-      t._to = setTimeout(() => t.classList.remove("show"), 2300);
+      t._to = setTimeout(() => t.classList.remove("show"), 2200);
     }
 
     function refreshDayHeaders() {
       state.program.forEach((d, idx) => {
-        const sub = document.getElementById(`segSub${idx}`);
-        if (sub) sub.textContent = d.short || `Giorno ${idx + 1}`;
+        const btn = document.getElementById(`segBtn${idx}`);
+        if (btn) btn.textContent = d.short || `Giorno ${idx + 1}`;
         const filterBtn = document.querySelector(`#prDayFilters .filter-chip[data-filter="${idx}"]`);
         if (filterBtn) filterBtn.textContent = d.short || `Giorno ${idx + 1}`;
       });
@@ -1942,20 +1905,20 @@
             readyUp: true,
             nextKg,
             nextReps: 6,
-            text: `Prossima volta: <strong>${nextKg} kg × 6 rep</strong> (+2.5 kg su Top Set)`
+            text: `Target: <strong>${nextKg} kg × 6 rep</strong> (+2.5 kg)`
           };
         }
         if (topReps >= 6) {
           return {
             canApply: false,
             readyUp: false,
-            text: `Prossima volta: punta a <strong>${topKg} kg × 8 rep</strong> prima di salire`
+            text: `Target: <strong>${topKg} kg × 8 rep</strong> prima di salire`
           };
         }
         return {
           canApply: false,
           readyUp: false,
-          text: `Prossima volta: consolida <strong>${topKg} kg</strong> e torna su 6–8 rep`
+          text: `Target: consolida <strong>${topKg} kg</strong> (6–8 rep)`
         };
       }
 
@@ -1972,20 +1935,20 @@
           readyUp: true,
           nextKg,
           nextReps: min,
-          text: `Prossima volta: <strong>${nextKg} kg × ${min} rep</strong> (range ${min}-${max} completato)`
+          text: `Target: <strong>${nextKg} kg × ${min} rep</strong> (+2.5 kg)`
         };
       }
       if (minRepsInLog >= min) {
         return {
           canApply: false,
           readyUp: false,
-          text: `Prossima volta: <strong>${baseKg} kg × ${minRepsInLog + 1}+ rep</strong> (tetto ${max})`
+          text: `Target: <strong>${baseKg} kg × ${minRepsInLog + 1}+ rep</strong>`
         };
       }
       return {
         canApply: false,
         readyUp: false,
-        text: `Prossima volta: mantieni <strong>${baseKg} kg</strong> e chiudi almeno ${min} rep`
+        text: `Target: <strong>${baseKg} kg</strong> (almeno ${min} rep)`
       };
     }
 
@@ -2016,7 +1979,7 @@
 
       saveState();
       renderAll();
-      showToast(`Impostato ${sug.nextKg} kg × ${sug.nextReps} rep`);
+      showToast(`Impostato ${sug.nextKg} kg × ${sug.nextReps}`);
     }
 
     function getExercisePRStats(exId) {
@@ -2082,7 +2045,7 @@
       if (kg > prevMaxKg) {
         return {
           type: "weight",
-          badge: `🏆 PR Peso (+${Math.round((kg - prevMaxKg) * 10) / 10} kg)`,
+          badge: `PR +${Math.round((kg - prevMaxKg) * 10) / 10} kg`,
           summary: `Nuovo carico max: ${kg} kg × ${reps} (prec. ${prevMaxKg} kg)`
         };
       }
@@ -2091,7 +2054,7 @@
         const diff = reps - prevBestRepsAtKg;
         return {
           type: "reps",
-          badge: `🔥 PR +${diff} rep @ ${kg} kg`,
+          badge: `PR +${diff} rep`,
           summary: `${kg} kg × ${reps} rep (prec. ${prevBestRepsAtKg} rep)`
         };
       }
@@ -2190,6 +2153,7 @@
       document.getElementById("view-warmup").classList.toggle("hidden", tab !== "warmup");
       document.getElementById("view-settings").classList.toggle("hidden", tab !== "settings");
       document.getElementById("daySelector").classList.toggle("hidden", tab === "history");
+      document.querySelector(".progress-track").classList.toggle("hidden", tab === "history");
       renderAll();
     }
 
@@ -2217,9 +2181,11 @@
         total += sets.length;
         done += sets.filter(s => s.done).length;
       });
-      document.getElementById("progressText").textContent = `${done} / ${total} serie`;
-      const dot = document.getElementById("progressDot");
-      dot.classList.toggle("done", total > 0 && done === total);
+      document.getElementById("progressText").textContent = `${done}/${total}`;
+      const fill = document.getElementById("progressFill");
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      fill.style.width = `${pct}%`;
+      fill.classList.toggle("done", total > 0 && done === total);
       updateSessionClock();
     }
 
@@ -2240,7 +2206,7 @@
       renderWorkout();
     }
 
-    function handleKgInput(exId, setIdx, rawVal, commitFinal) {
+    function handleNumInput(exId, setIdx, field, rawVal, commitFinal) {
       const sets = state.draft[exId];
       if (!sets || !sets[setIdx]) return;
       const cleaned = String(rawVal).replace(",", ".");
@@ -2248,33 +2214,25 @@
         if (commitFinal) renderWorkout();
         return;
       }
-      const parsed = parseFloat(cleaned);
-      if (!isNaN(parsed) && parsed >= 0) {
-        sets[setIdx].kg = Math.round(parsed * 100) / 100;
-        const day = state.program[state.selectedDay];
-        const ex = day.exercises.find(e => e.id === exId);
-        if (ex && ex.mode === "topset" && setIdx === 0 && sets[1] && !sets[1].done) {
-          sets[1].kg = roundTo2_5(sets[0].kg * (1 - (ex.backoffDrop || 0.135)));
+      if (field === "kg") {
+        const parsed = parseFloat(cleaned);
+        if (!isNaN(parsed) && parsed >= 0) {
+          sets[setIdx].kg = Math.round(parsed * 100) / 100;
+          const day = state.program[state.selectedDay];
+          const ex = day.exercises.find(e => e.id === exId);
+          if (ex && ex.mode === "topset" && setIdx === 0 && sets[1] && !sets[1].done) {
+            sets[1].kg = roundTo2_5(sets[0].kg * (1 - (ex.backoffDrop || 0.135)));
+          }
+          saveState();
         }
-        saveState();
+      } else {
+        const parsed = parseInt(cleaned, 10);
+        if (!isNaN(parsed) && parsed >= 1) {
+          sets[setIdx].reps = parsed;
+          saveState();
+        }
       }
       if (commitFinal) renderWorkout();
-    }
-
-    function applySuggestedIncrease(exId) {
-      const sets = state.draft[exId];
-      if (!sets || !sets[0]) return;
-      sets[0].kg = roundTo2_5(sets[0].kg + 2.5);
-      sets[0].reps = 6;
-      if (sets[1]) {
-        const day = state.program[state.selectedDay];
-        const ex = day.exercises.find(e => e.id === exId);
-        const drop = ex ? (ex.backoffDrop || 0.135) : 0.135;
-        sets[1].kg = roundTo2_5(sets[0].kg * (1 - drop));
-      }
-      saveState();
-      renderWorkout();
-      showToast("Carico alzato di +2.5 kg");
     }
 
     function applyBackoffCalc(exId, suggestedKg) {
@@ -2308,7 +2266,7 @@
       if (!wasDone) {
         const pr = evaluateSetPR(exId, setIdx);
         if (pr) {
-          showToast(`${pr.badge} su ${ex.name}!`);
+          showToast(`🏆 ${pr.badge} su ${ex.name}`);
         }
         startTimer(ex.restSec || 90, `${ex.name} · ${sets[setIdx].label}`);
       }
@@ -2411,14 +2369,14 @@
       const durText = durationMin ? ` · ${durationMin} min` : "";
 
       document.getElementById("recapTitle").textContent = `${day.short} Completato`;
-      document.getElementById("recapSubtitle").textContent = `${today}${durText} · ${savedCount} esercizi salvati`;
+      document.getElementById("recapSubtitle").textContent = `${today}${durText} · ${savedCount} esercizi`;
 
       let html = `
         <div class="pr-grid">
           <div class="pr-box">
             <div class="pr-k">Serie</div>
             <div class="pr-v">${totalSetsDone}</div>
-            <div class="pr-s">${durationMin ? `${durationMin} min` : `${savedCount} esercizi`}</div>
+            <div class="pr-s">${durationMin ? `${durationMin} min` : `${savedCount} es.`}</div>
           </div>
           <div class="pr-box">
             <div class="pr-k">Volume</div>
@@ -2426,15 +2384,14 @@
             <div class="pr-s">${diffText}</div>
           </div>
           <div class="pr-box ${prsToday.length > 0 ? "gold" : ""}">
-            <div class="pr-k">Nuovi PR</div>
+            <div class="pr-k">Record</div>
             <div class="pr-v">${prsToday.length}</div>
-            <div class="pr-s">${prsToday.length > 0 ? "Record battuti!" : "Consolidamento"}</div>
+            <div class="pr-s">${prsToday.length > 0 ? "Nuovi PR" : "Consolidato"}</div>
           </div>
         </div>
       `;
 
       if (prsToday.length > 0) {
-        html += `<div style="font-size:12px; font-weight:700; color:var(--gold); margin:6px 0 8px; text-transform:uppercase;">Record battuti oggi</div>`;
         prsToday.forEach(p => {
           html += `
             <div class="recap-pr-row">
@@ -2442,13 +2399,12 @@
                 <strong>${p.exName}</strong>
                 <div style="font-size:11.5px; color:var(--text-sec); margin-top:2px;">${p.summary}</div>
               </div>
-              <span class="badge badge-pr">${p.badge}</span>
+              <span class="ex-pill pr">${p.badge}</span>
             </div>
           `;
         });
       }
 
-      html += `<div style="font-size:12px; font-weight:700; color:var(--text-sec); margin:10px 0 8px; text-transform:uppercase;">Dettaglio Seduta</div>`;
       exercisesSummary.forEach(item => {
         html += `
           <div class="hist-item">
@@ -2480,51 +2436,54 @@
         const sug = getNextTargetSuggestion(ex);
         const allDone = sets.length > 0 && sets.every(s => s.done);
 
-        let showUpgradeBadge = false;
-        if (ex.mode === "topset" && last && last.sets[0] && last.sets[0].reps >= 8 && sets[0].kg <= last.sets[0].kg) {
-          showUpgradeBadge = true;
-        }
-
         const card = document.createElement("div");
         card.className = `ex-card ${allDone ? "completed" : ""}`;
 
-        const modeBadge = ex.mode === "topset"
-          ? `<span class="badge badge-top">1 Top Set + 1 Back-off</span>`
-          : `<span class="badge badge-std">${sets.length}×${ex.targetReps}</span>`;
+        const schemeLabel = ex.mode === "topset"
+          ? `Top Set + Back-off`
+          : `${sets.length}×${ex.targetReps}`;
+        const subParts = [schemeLabel, `Rec. ${ex.restLabel}`];
+        if (ex.note) subParts.push(ex.note);
 
-        const prMetaBadge = stats.hasHistory
-          ? `<span class="badge badge-pr">PR ${stats.maxKg} kg</span>`
+        const rightPill = stats.hasHistory
+          ? `<span class="ex-pill pr">PR ${stats.maxKg} kg</span>`
           : "";
 
-        const upgradeHtml = showUpgradeBadge
-          ? `<span class="badge badge-up" onclick="applySuggestedIncrease('${ex.id}')">↑ +2.5 kg suggeriti</span>`
-          : "";
-
-        const nextTargetHtml = sug
-          ? `<div class="next-target-box ${sug.readyUp ? "ready-up" : ""}">
+        const targetLineHtml = sug
+          ? `<div class="ex-target-line ${sug.readyUp ? "ready" : ""}">
                <span>${sug.text}</span>
-               ${sug.canApply ? `<button onclick="applyNextSuggestion('${ex.id}')">Applica</button>` : ""}
+               ${sug.canApply ? `<button class="link-btn green" onclick="applyNextSuggestion('${ex.id}')">Applica</button>` : ""}
              </div>`
           : "";
 
-        let setsHtml = "";
+        let setsHtml = `
+          <div class="set-grid-head">
+            <span>Set</span>
+            <span>Prec.</span>
+            <span>Kg</span>
+            <span>Rep</span>
+            <span></span>
+          </div>
+        `;
+
         sets.forEach((s, idx) => {
-          const prevText = last && last.sets[idx]
-            ? `Ultima: ${last.sets[idx].kg} kg × ${last.sets[idx].reps}`
-            : (last && last.sets[0] ? `Ultima: ${last.sets[0].kg} kg × ${last.sets[0].reps}` : "Prima volta");
+          const prevStr = last && last.sets[idx]
+            ? `${last.sets[idx].kg}×${last.sets[idx].reps}`
+            : (last && last.sets[0] ? `${last.sets[0].kg}×${last.sets[0].reps}` : "—");
 
           const prHit = evaluateSetPR(ex.id, idx);
-          const prBadgeHtml = prHit ? `<span class="badge badge-pr">${prHit.badge}</span>` : "";
+          const tagClass = ex.mode === "topset" ? (idx === 0 ? "top" : "back") : "";
+          const tagShort = ex.mode === "topset" ? (idx === 0 ? "TOP" : "BACK") : `${idx + 1}`;
 
-          let backoffBar = "";
+          let backoffInline = "";
           if (ex.mode === "topset" && idx === 1) {
             const dropPct = Math.round((ex.backoffDrop || 0.135) * 100);
             const calcKg = roundTo2_5(sets[0].kg * (1 - (ex.backoffDrop || 0.135)));
             if (calcKg !== s.kg && !s.done) {
-              backoffBar = `
-                <div class="backoff-hint">
-                  <span>Scala -${dropPct}% da ${sets[0].kg} kg → <strong>${calcKg} kg</strong></span>
-                  <button onclick="applyBackoffCalc('${ex.id}', ${calcKg})">Applica</button>
+              backoffInline = `
+                <div class="backoff-inline">
+                  <span>-${dropPct}% da ${sets[0].kg} kg → <strong>${calcKg} kg</strong></span>
+                  <button class="link-btn" style="color:var(--orange);" onclick="applyBackoffCalc('${ex.id}', ${calcKg})">Imposta</button>
                 </div>
               `;
             }
@@ -2532,59 +2491,56 @@
 
           setsHtml += `
             <div class="set-row ${s.done ? "done" : ""} ${prHit ? "pr-hit" : ""}">
-              <div class="set-top-line">
-                <span class="set-label">${s.label} <span class="target-tag">(${s.target})</span> ${prBadgeHtml}</span>
-                <span class="set-prev">${prevText}</span>
+              <div class="set-tag ${tagClass}">${tagShort}</div>
+              <div class="set-prev-cell">
+                ${prevStr}
+                ${prHit ? `<div class="pr-mini">${prHit.badge}</div>` : ""}
               </div>
-              <div class="set-controls">
-                <div class="stepper">
-                  <button class="step-btn" onclick="adjustValue('${ex.id}', ${idx}, 'kg', -2.5)">−</button>
-                  <div class="step-val">
-                    <input
-                      class="kg-input"
-                      type="number"
-                      step="any"
-                      inputmode="decimal"
-                      value="${s.kg}"
-                      aria-label="Peso in kg"
-                      onfocus="this.select()"
-                      oninput="handleKgInput('${ex.id}', ${idx}, this.value, false)"
-                      onchange="handleKgInput('${ex.id}', ${idx}, this.value, true)"
-                    />
-                    <span>kg</span>
-                  </div>
-                  <button class="step-btn" onclick="adjustValue('${ex.id}', ${idx}, 'kg', 2.5)">+</button>
-                </div>
-                <div class="stepper">
-                  <button class="step-btn" onclick="adjustValue('${ex.id}', ${idx}, 'reps', -1)">−</button>
-                  <div class="step-val">
-                    <strong>${s.reps}</strong>
-                    <span>rep</span>
-                  </div>
-                  <button class="step-btn" onclick="adjustValue('${ex.id}', ${idx}, 'reps', 1)">+</button>
-                </div>
-                <button class="check-btn" onclick="toggleSetDone('${ex.id}', ${idx})">✓</button>
+              <div class="cell-input-wrap">
+                <button class="mini-step" onclick="adjustValue('${ex.id}', ${idx}, 'kg', -2.5)">−</button>
+                <input
+                  class="num-input"
+                  type="number"
+                  step="any"
+                  inputmode="decimal"
+                  value="${s.kg}"
+                  aria-label="Kg"
+                  onfocus="this.select()"
+                  oninput="handleNumInput('${ex.id}', ${idx}, 'kg', this.value, false)"
+                  onchange="handleNumInput('${ex.id}', ${idx}, 'kg', this.value, true)"
+                />
+                <button class="mini-step" onclick="adjustValue('${ex.id}', ${idx}, 'kg', 2.5)">+</button>
               </div>
-              ${backoffBar}
+              <div class="cell-input-wrap">
+                <button class="mini-step" onclick="adjustValue('${ex.id}', ${idx}, 'reps', -1)">−</button>
+                <input
+                  class="num-input"
+                  type="number"
+                  inputmode="numeric"
+                  value="${s.reps}"
+                  aria-label="Ripetizioni"
+                  onfocus="this.select()"
+                  oninput="handleNumInput('${ex.id}', ${idx}, 'reps', this.value, false)"
+                  onchange="handleNumInput('${ex.id}', ${idx}, 'reps', this.value, true)"
+                />
+                <button class="mini-step" onclick="adjustValue('${ex.id}', ${idx}, 'reps', 1)">+</button>
+              </div>
+              <button class="check-btn" onclick="toggleSetDone('${ex.id}', ${idx})">✓</button>
+              ${backoffInline}
             </div>
           `;
         });
 
         card.innerHTML = `
-          <div class="ex-header">
-            <div class="ex-title-wrap" onclick="openHistoryModal('${ex.id}')">
-              <h3 class="ex-title">${ex.name} <span class="chevron">›</span></h3>
-              <div class="ex-meta">
-                ${modeBadge}
-                <span class="badge badge-rest">Rec. ${ex.restLabel}</span>
-                ${prMetaBadge}
-                ${upgradeHtml}
-              </div>
+          <div class="ex-top">
+            <div class="ex-title-area" onclick="openHistoryModal('${ex.id}')">
+              <h3 class="ex-title">${ex.name} <span class="chev">›</span></h3>
+              <div class="ex-subline">${subParts.join(" · ")}</div>
             </div>
+            ${rightPill}
           </div>
-          ${ex.note ? `<div class="ex-note">${ex.note}</div>` : ""}
-          ${nextTargetHtml}
-          <div class="set-list">${setsHtml}</div>
+          ${targetLineHtml}
+          <div>${setsHtml}</div>
         `;
 
         listEl.appendChild(card);
@@ -2641,12 +2597,12 @@
         if (expandedSessionIdx >= state.sessions.length) expandedSessionIdx = 0;
         saveState();
         renderHistoryTab();
-        showToast("Seduta rimossa dal diario");
+        showToast("Seduta rimossa");
       }
     }
 
     function deleteExerciseHistoryLog(exId, logTs, logIdx) {
-      if (!confirm("Vuoi eliminare questa voce dallo storico dell'esercizio?")) return;
+      if (!confirm("Vuoi eliminare questa voce dallo storico?")) return;
       const list = state.history[exId];
       if (!list) return;
       const idx = logTs ? list.findIndex(item => item.ts === logTs) : logIdx;
@@ -2683,7 +2639,7 @@
 
       const withData = items.filter(i => i.stats.hasHistory);
       if (withData.length === 0) {
-        board.innerHTML = `<p style="color:var(--text-sec); font-size:13px; margin:4px 0 0;">Completa e chiudi una seduta per popolare i record personali.</p>`;
+        board.innerHTML = `<p style="color:var(--text-sec); font-size:13px; margin:4px 0 0;">Chiudi una seduta per popolare i record personali.</p>`;
         return;
       }
 
@@ -2692,7 +2648,7 @@
         const topRepsSummary = Object.entries(stats.bestRepsAtWeight)
           .sort((a, b) => Number(b[0]) - Number(a[0]))
           .slice(0, 2)
-          .map(([w, r]) => `${w} kg × ${r}`)
+          .map(([w, r]) => `${w}×${r}`)
           .join(" · ");
 
         const row = document.createElement("div");
@@ -2735,7 +2691,7 @@
       const lastTopKg = Math.max(...recent[recent.length - 1].sets.map(s => Number(s.kg) || 0));
       const diffKg = Math.round((lastTopKg - firstTopKg) * 10) / 10;
       const deltaLabel = recent.length >= 2
-        ? (diffKg >= 0 ? `+${diffKg} kg nel periodo` : `${diffKg} kg nel periodo`)
+        ? (diffKg >= 0 ? `+${diffKg} kg` : `${diffKg} kg`)
         : "1 seduta";
 
       let barsHtml = "";
@@ -2760,7 +2716,7 @@
       }
 
       const lastThree = logs.slice(0, 3).map(entry => {
-        const summary = entry.sets.map(s => `${s.kg} kg × ${s.reps}`).join(" · ");
+        const summary = entry.sets.map(s => `${s.kg}×${s.reps}`).join(" · ");
         return `
           <div class="hist-item" style="margin-bottom:6px;">
             <span style="color:var(--text-sec); font-size:12px;">${entry.date}</span>
@@ -2772,7 +2728,7 @@
       detail.innerHTML = `
         <div class="pr-grid">
           <div class="pr-box gold">
-            <div class="pr-k">Max Peso</div>
+            <div class="pr-k">Max</div>
             <div class="pr-v">${stats.maxKg} kg</div>
             <div class="pr-s">× ${stats.maxKgReps} rep</div>
           </div>
@@ -2782,8 +2738,8 @@
             <div class="pr-s">${stats.best1RMDetail}</div>
           </div>
           <div class="pr-box">
-            <div class="pr-k">Trend</div>
-            <div class="pr-v" style="font-size:13.5px; color:${diffKg >= 0 ? "var(--green)" : "var(--orange)"};">${deltaLabel}</div>
+            <div class="pr-k">Delta</div>
+            <div class="pr-v" style="color:${diffKg >= 0 ? "var(--green)" : "var(--orange)"};">${deltaLabel}</div>
             <div class="pr-s">${logs.length} sedute</div>
           </div>
         </div>
@@ -2813,21 +2769,21 @@
         : `${Math.round(totalVolume)} kg`;
 
       document.getElementById("historyOverview").innerHTML = `
-        <div class="pr-grid" style="margin-bottom:14px;">
+        <div class="pr-grid" style="margin-bottom:12px;">
           <div class="pr-box">
             <div class="pr-k">Sedute</div>
             <div class="pr-v">${sessions.length}</div>
-            <div class="pr-s">${totalSets} serie tot.</div>
+            <div class="pr-s">${totalSets} serie</div>
           </div>
           <div class="pr-box">
-            <div class="pr-k">Volume Tot.</div>
+            <div class="pr-k">Volume</div>
             <div class="pr-v">${volTons}</div>
             <div class="pr-s">${Math.round(totalVolume)} kg</div>
           </div>
           <div class="pr-box gold">
             <div class="pr-k">Esercizi</div>
             <div class="pr-v">${activeExercises}</div>
-            <div class="pr-s">con PR attivi</div>
+            <div class="pr-s">tracciati</div>
           </div>
         </div>
       `;
@@ -2856,7 +2812,7 @@
       const logList = document.getElementById("sessionLogList");
       logList.innerHTML = "";
       if (sessions.length === 0) {
-        logList.innerHTML = `<p style="color:var(--text-sec); font-size:13px; margin:0;">Nessuna seduta ancora registrata. Completa le serie in Allenamento e premi "Chiudi Seduta".</p>`;
+        logList.innerHTML = `<p style="color:var(--text-sec); font-size:13px; margin:0;">Nessuna seduta registrata.</p>`;
       } else {
         const hasExplicitSessions = Array.isArray(state.sessions) && state.sessions.length > 0;
         sessions.forEach((sess, idx) => {
@@ -2869,7 +2825,7 @@
           };
 
           const prBadge = sess.prsCount > 0
-            ? `<span class="badge badge-pr">🏆 ${sess.prsCount} PR</span>`
+            ? `<span class="ex-pill pr">${sess.prsCount} PR</span>`
             : "";
 
           const delBtn = hasExplicitSessions
@@ -2893,7 +2849,7 @@
             <div class="session-log-head">
               <div>
                 <div class="session-log-title">${sess.dayShort} · ${sess.date}</div>
-                <div class="session-log-meta">${sess.setsCount} serie · Volume ${sess.volume} kg${durBadge}</div>
+                <div class="session-log-meta">${sess.setsCount} serie · ${sess.volume} kg${durBadge}</div>
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
                 ${prBadge}
@@ -2910,7 +2866,7 @@
 
     function renderWarmup() {
       const day = state.program[state.selectedDay];
-      document.getElementById("warmupDayTitle").textContent = `2. Attivazione Rapida — ${day.short}`;
+      document.getElementById("warmupDayTitle").textContent = `Attivazione — ${day.short}`;
       const wrap = document.getElementById("warmupChecklist");
       wrap.innerHTML = "";
 
@@ -2939,16 +2895,16 @@
       state.warmupDone = {};
       saveState();
       renderWarmup();
-      showToast("Checklist riscaldamento azzerata");
+      showToast("Spunte azzerate");
     }
 
     function renderSettings() {
       const day = state.program[state.selectedDay];
+      document.getElementById("manageDaySub").textContent = `${day.short} (${day.exercises.length})`;
       document.getElementById("editDayShortInput").value = day.short || "";
       document.getElementById("editDayTitleInput").value = day.title || "";
       document.getElementById("editDaySubInput").value = day.subtitle || "";
 
-      document.getElementById("manageDayTitle").textContent = `Esercizi in ${day.short}`;
       const list = document.getElementById("manageExerciseList");
       list.innerHTML = "";
 
@@ -2962,7 +2918,7 @@
           <div style="min-width:0;">
             <strong style="display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${ex.name}</strong>
             <div style="font-size:11.5px; color:var(--text-sec);">
-              ${dropInfo} · Rec ${ex.restLabel}
+              ${dropInfo} · Rec. ${ex.restLabel}
             </div>
           </div>
           <div class="manage-ex-actions">
@@ -2999,7 +2955,7 @@
       const titleVal = document.getElementById("editDayTitleInput").value.trim();
       const subVal = document.getElementById("editDaySubInput").value.trim();
       if (!shortVal || !titleVal) {
-        showToast("Inserisci almeno etichetta e titolo del giorno");
+        showToast("Inserisci nome e titolo del giorno");
         return;
       }
       day.short = shortVal;
@@ -3008,7 +2964,7 @@
       saveState();
       refreshDayHeaders();
       renderAll();
-      showToast("Nome giorno aggiornato");
+      showToast("Giorno aggiornato");
     }
 
     function addWarmupItem() {
@@ -3025,7 +2981,7 @@
       document.getElementById("newWarmDetail").value = "";
       saveState();
       renderSettings();
-      showToast("Step riscaldamento aggiunto");
+      showToast("Step aggiunto");
     }
 
     function removeWarmupItem(idx) {
@@ -3158,11 +3114,13 @@
 
     function renderPresets() {
       const wrap = document.getElementById("presetList");
+      const sub = document.getElementById("presetsCountSub");
       wrap.innerHTML = "";
       const presets = Array.isArray(state.presets) ? state.presets : [];
+      if (sub) sub.textContent = `${presets.length} salvate`;
 
       if (presets.length === 0) {
-        wrap.innerHTML = `<p style="color:var(--text-sec); font-size:12.5px; margin:0;">Nessuna scheda salvata nel memorial. Scrivi un nome e premi "Salva Scheda".</p>`;
+        wrap.innerHTML = `<p style="color:var(--text-sec); font-size:12.5px; margin:0;">Nessuna scheda salvata.</p>`;
         return;
       }
 
@@ -3172,7 +3130,7 @@
         row.className = "preset-row";
         row.innerHTML = `
           <div>
-            <strong style="font-size:14px; display:block;">${p.name}</strong>
+            <strong style="font-size:13.5px; display:block;">${p.name}</strong>
             <span style="font-size:11.5px; color:var(--text-sec);">${p.savedAt || ""} · ${totalEx} esercizi</span>
           </div>
           <div class="preset-actions">
@@ -3188,7 +3146,7 @@
       const input = document.getElementById("presetNameInput");
       const name = input.value.trim();
       if (!name) {
-        showToast("Dai un nome alla scheda da salvare");
+        showToast("Dai un nome alla scheda");
         return;
       }
       if (!Array.isArray(state.presets)) state.presets = [];
@@ -3202,13 +3160,13 @@
       input.value = "";
       saveState();
       renderPresets();
-      showToast(`Scheda "${name}" salvata nel memorial`);
+      showToast(`Salvata "${name}"`);
     }
 
     function loadPreset(idx) {
       const p = state.presets && state.presets[idx];
       if (!p || !Array.isArray(p.program)) return;
-      if (!confirm(`Vuoi caricare la scheda "${p.name}"? Lo storico resterà salvo.`)) return;
+      if (!confirm(`Caricare "${p.name}"? Lo storico resterà salvo.`)) return;
       state.program = JSON.parse(JSON.stringify(p.program));
       state.draft = {};
       saveState();
@@ -3218,11 +3176,11 @@
     }
 
     function deletePreset(idx) {
-      if (!confirm("Vuoi eliminare questa scheda dal memorial?")) return;
+      if (!confirm("Eliminare questa scheda dal memorial?")) return;
       state.presets.splice(idx, 1);
       saveState();
       renderPresets();
-      showToast("Scheda rimossa dal memorial");
+      showToast("Scheda rimossa");
     }
 
     function openHistoryModal(exId) {
@@ -3248,7 +3206,7 @@
         const repRecordsList = Object.entries(stats.bestRepsAtWeight)
           .sort((a, b) => Number(b[0]) - Number(a[0]))
           .slice(0, 2)
-          .map(([w, r]) => `${w}kg×${r}`)
+          .map(([w, r]) => `${w}×${r}`)
           .join(" · ");
 
         prCardsEl.innerHTML = `
@@ -3259,12 +3217,12 @@
               <div class="pr-s">× ${stats.maxKgReps} rep</div>
             </div>
             <div class="pr-box">
-              <div class="pr-k">1RM Stimato</div>
+              <div class="pr-k">1RM Stima</div>
               <div class="pr-v">${est1RM} kg</div>
               <div class="pr-s">${stats.best1RMDetail}</div>
             </div>
             <div class="pr-box">
-              <div class="pr-k">Top Rep/Peso</div>
+              <div class="pr-k">Top Rep</div>
               <div class="pr-v" style="font-size:13.5px;">${repRecordsList || "-"}</div>
               <div class="pr-s">${logs.length} sedute</div>
             </div>
@@ -3282,7 +3240,7 @@
             return `
               <div class="trend-bar-col">
                 <div class="trend-bar-fill" style="height:${pct}%"></div>
-                <div class="trend-bar-lbl">${w}kg</div>
+                <div class="trend-bar-lbl">${w}</div>
               </div>
             `;
           }).join("");
@@ -3290,13 +3248,13 @@
         }
 
         logs.forEach((entry, logIdx) => {
-          const summary = entry.sets.map(s => `${s.label}: <strong>${s.kg} kg × ${s.reps}</strong>`).join(" · ");
+          const summary = entry.sets.map(s => `${s.label}: <strong>${s.kg}×${s.reps}</strong>`).join(" · ");
           const vol = Math.round(entry.sets.reduce((acc, s) => acc + (Number(s.kg) || 0) * (Number(s.reps) || 0), 0));
           const item = document.createElement("div");
           item.className = "hist-item";
           item.innerHTML = `
             <div>
-              <div style="font-size:11.5px; color:var(--text-sec); margin-bottom:3px;">${entry.date}</div>
+              <div style="font-size:11.5px; color:var(--text-sec); margin-bottom:2px;">${entry.date}</div>
               <div>${summary}</div>
             </div>
             <div class="hist-right">
@@ -3449,7 +3407,7 @@
     }
 
     function resetToDefault() {
-      if (!confirm("Vuoi ripristinare la scheda originale? Lo storico rimarrà salvo.")) return;
+      if (!confirm("Ripristinare la scheda originale? Lo storico rimarrà salvo.")) return;
       state.program = JSON.parse(JSON.stringify(DEFAULT_PROGRAM));
       state.draft = {};
       saveState();
