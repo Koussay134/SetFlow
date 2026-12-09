@@ -472,7 +472,7 @@
 
     .kg-input {
       width: 100%;
-      max-width: 58px;
+      max-width: 62px;
       background: transparent;
       border: none;
       border-bottom: 1.5px dashed rgba(255, 255, 255, 0.25);
@@ -957,6 +957,14 @@
       gap: 9px;
     }
 
+    .field-lbl {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sec);
+      margin-bottom: 4px;
+    }
+
     .ios-input, .ios-select {
       width: 100%;
       background: var(--surface-2);
@@ -979,6 +987,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       background: var(--surface-2);
       padding: 10px 12px;
       border-radius: 11px;
@@ -986,14 +995,50 @@
       font-size: 13.5px;
     }
 
-    .manage-ex-row button {
+    .manage-ex-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-act-btn {
       border: none;
-      background: var(--pink-soft);
-      color: var(--pink);
+      background: var(--surface-3);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11.5px;
       font-weight: 700;
       border-radius: 8px;
-      padding: 5px 9px;
+      padding: 6px 8px;
       cursor: pointer;
+    }
+
+    .mini-act-btn.edit {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .mini-act-btn.del {
+      background: var(--pink-soft);
+      color: var(--pink);
+    }
+
+    .preset-row {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preset-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     /* MODAL STORICO & RECAP */
@@ -1021,7 +1066,7 @@
       border-top-right-radius: 24px;
       padding: 18px 18px calc(24px + var(--safe-bottom));
       border-top: 0.5px solid var(--border);
-      max-height: 82vh;
+      max-height: 84vh;
       overflow-y: auto;
     }
 
@@ -1128,6 +1173,13 @@
       align-items: center;
       gap: 10px;
       font-size: 13.5px;
+    }
+
+    .hist-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .hist-vol {
@@ -1316,7 +1368,18 @@
 
     <div class="section-card">
       <h3 id="manageDayTitle">Esercizi in questo Giorno</h3>
+      <p class="desc">Riordina con ↑/↓ oppure modifica nome, serie e note senza eliminare l'esercizio.</p>
       <div id="manageExerciseList"></div>
+    </div>
+
+    <div class="section-card">
+      <h3>Memorial Schede</h3>
+      <p class="desc">Salva varianti della scheda da tenere da parte e richiamare in qualsiasi momento.</p>
+      <div class="form-row-2" style="margin-bottom:10px;">
+        <input id="presetNameInput" class="ios-input" placeholder="Nome scheda (es. Block 2)" />
+        <button class="ios-btn primary" style="margin-bottom:0;" onclick="savePreset()">Salva Scheda</button>
+      </div>
+      <div id="presetList"></div>
     </div>
 
     <div class="section-card">
@@ -1360,6 +1423,51 @@
       <span>Scheda</span>
     </button>
   </nav>
+
+  <!-- MODAL MODIFICA ESERCIZIO -->
+  <div id="editExModal" class="modal-backdrop" onclick="closeModalBackdrop(event, 'editExModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <h3 style="margin:0 0 4px; font-size:19px;">Modifica Esercizio</h3>
+      <p style="margin:0 0 14px; font-size:12.5px; color:var(--text-sec);">Aggiorna nome, serie, target o nota senza perdere lo storico.</p>
+      <input type="hidden" id="editExIdx" />
+      <div class="form-grid">
+        <div>
+          <label class="field-lbl" for="editExName">Nome esercizio</label>
+          <input id="editExName" class="ios-input" />
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label class="field-lbl" for="editExMode">Modalità</label>
+            <select id="editExMode" class="ios-select">
+              <option value="std">Serie Standard</option>
+              <option value="topset">Top Set + Back-off</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-lbl" for="editExSets">N. Serie (se Standard)</label>
+            <input id="editExSets" type="number" class="ios-input" min="1" max="6" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label class="field-lbl" for="editExReps">Target rep</label>
+            <input id="editExReps" class="ios-input" />
+          </div>
+          <div>
+            <label class="field-lbl" for="editExRest">Recupero (sec)</label>
+            <input id="editExRest" type="number" class="ios-input" step="15" min="15" />
+          </div>
+        </div>
+        <div>
+          <label class="field-lbl" for="editExNote">Nota tecnica</label>
+          <input id="editExNote" class="ios-input" />
+        </div>
+        <button class="ios-btn primary" style="margin-top:6px;" onclick="saveEditedExercise()">Salva Modifiche</button>
+        <button class="ios-btn secondary" style="margin-bottom:0;" onclick="document.getElementById('editExModal').classList.remove('open')">Annulla</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL STORICO & PR ESERCIZIO -->
   <div id="historyModal" class="modal-backdrop" onclick="closeModalBackdrop(event, 'historyModal')">
@@ -1674,6 +1782,13 @@
       return Math.max(0, Math.round(val / 2.5) * 2.5);
     }
 
+    function formatRestLabel(restSec) {
+      const safe = Math.max(15, parseInt(restSec, 10) || 90);
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return secs > 0 ? `${mins}'${secs}"` : `${mins}'`;
+    }
+
     function parseRepRange(rangeStr) {
       const nums = String(rangeStr || "10-12").match(/\d+/g);
       if (!nums || nums.length === 0) return { min: 10, max: 12 };
@@ -1689,6 +1804,7 @@
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.program)) {
             if (!Array.isArray(parsed.sessions)) parsed.sessions = [];
+            if (!Array.isArray(parsed.presets)) parsed.presets = [];
             return parsed;
           }
         }
@@ -1699,6 +1815,7 @@
         draft: {},
         history: {},
         sessions: [],
+        presets: [],
         warmupDone: {}
       };
     }
@@ -1881,14 +1998,15 @@
       let prevMaxKg = stats.maxKg;
       let prevBestRepsAtKg = stats.bestRepsAtWeight[String(kg)] || 0;
 
-      sets.forEach((other, i) => {
-        if (i !== setIdx && other.done) {
+      for (let i = 0; i < setIdx; i++) {
+        const other = sets[i];
+        if (other && other.done) {
           const oKg = Number(other.kg) || 0;
           const oReps = Number(other.reps) || 0;
           if (oKg > prevMaxKg) prevMaxKg = oKg;
           if (oKg === kg && oReps > prevBestRepsAtKg) prevBestRepsAtKg = oReps;
         }
-      });
+      }
 
       if (kg > prevMaxKg) {
         return {
@@ -1911,21 +2029,22 @@
     }
 
     function ensureDraftForExercise(ex) {
+      const targetLen = ex.mode === "topset" ? 2 : (ex.sets || 2);
+      const last = getLastLog(ex.id);
+
       if (!state.draft[ex.id]) {
-        const last = getLastLog(ex.id);
         if (ex.mode === "topset") {
           const baseTopKg = last && last.sets[0] ? last.sets[0].kg : (ex.defaultKg || 40);
           const baseTopReps = last && last.sets[0] ? last.sets[0].reps : (ex.defaultReps || 6);
           const baseBackKg = last && last.sets[1] ? last.sets[1].kg : roundTo2_5(baseTopKg * (1 - (ex.backoffDrop || 0.135)));
           const baseBackReps = last && last.sets[1] ? last.sets[1].reps : 10;
           state.draft[ex.id] = [
-            { label: "Top Set", target: "6-8 rep", kg: baseTopKg, reps: baseTopReps, done: false },
+            { label: "Top Set", target: `6-8 rep`, kg: baseTopKg, reps: baseTopReps, done: false },
             { label: "Back-off", target: `${ex.backoffTarget || "9-12"} rep`, kg: baseBackKg, reps: baseBackReps, done: false }
           ];
         } else {
-          const count = ex.sets || 2;
           const arr = [];
-          for (let i = 0; i < count; i++) {
+          for (let i = 0; i < targetLen; i++) {
             const prevSet = last && last.sets[i] ? last.sets[i] : (last && last.sets[0] ? last.sets[0] : null);
             arr.push({
               label: `Serie ${i + 1}`,
@@ -1936,6 +2055,36 @@
             });
           }
           state.draft[ex.id] = arr;
+        }
+      } else {
+        const arr = state.draft[ex.id];
+        if (ex.mode === "topset") {
+          if (arr[0]) {
+            arr[0].label = "Top Set";
+            arr[0].target = "6-8 rep";
+          }
+          if (arr[1]) {
+            arr[1].label = "Back-off";
+            arr[1].target = `${ex.backoffTarget || "9-12"} rep`;
+          }
+        } else {
+          while (arr.length < targetLen) {
+            const seed = arr[arr.length - 1] || { kg: ex.defaultKg || 20, reps: ex.defaultReps || 10 };
+            arr.push({
+              label: `Serie ${arr.length + 1}`,
+              target: `${ex.targetReps || "10-12"} rep`,
+              kg: seed.kg,
+              reps: seed.reps,
+              done: false
+            });
+          }
+          if (arr.length > targetLen) {
+            arr.length = targetLen;
+          }
+          arr.forEach((s, i) => {
+            s.label = `Serie ${i + 1}`;
+            s.target = `${ex.targetReps || "10-12"} rep`;
+          });
         }
       }
       return state.draft[ex.id];
@@ -1982,6 +2131,11 @@
       if (!sets || !sets[setIdx]) return;
       if (field === "kg") {
         sets[setIdx].kg = Math.max(0, Math.round((Number(sets[setIdx].kg) + delta) * 100) / 100);
+        const day = state.program[state.selectedDay];
+        const ex = day.exercises.find(e => e.id === exId);
+        if (ex && ex.mode === "topset" && setIdx === 0 && sets[1] && !sets[1].done) {
+          sets[1].kg = roundTo2_5(sets[0].kg * (1 - (ex.backoffDrop || 0.135)));
+        }
       } else {
         sets[setIdx].reps = Math.max(1, sets[setIdx].reps + delta);
       }
@@ -1989,16 +2143,25 @@
       renderWorkout();
     }
 
-    function setManualWeight(exId, setIdx, rawVal) {
+    function handleKgInput(exId, setIdx, rawVal, commitFinal) {
       const sets = state.draft[exId];
       if (!sets || !sets[setIdx]) return;
-      const normalized = String(rawVal).replace(",", ".");
-      const parsed = parseFloat(normalized);
+      const cleaned = String(rawVal).replace(",", ".");
+      if (cleaned === "" || cleaned === ".") {
+        if (commitFinal) renderWorkout();
+        return;
+      }
+      const parsed = parseFloat(cleaned);
       if (!isNaN(parsed) && parsed >= 0) {
         sets[setIdx].kg = Math.round(parsed * 100) / 100;
+        const day = state.program[state.selectedDay];
+        const ex = day.exercises.find(e => e.id === exId);
+        if (ex && ex.mode === "topset" && setIdx === 0 && sets[1] && !sets[1].done) {
+          sets[1].kg = roundTo2_5(sets[0].kg * (1 - (ex.backoffDrop || 0.135)));
+        }
         saveState();
       }
-      renderWorkout();
+      if (commitFinal) renderWorkout();
     }
 
     function applySuggestedIncrease(exId) {
@@ -2271,7 +2434,8 @@
                       value="${s.kg}"
                       aria-label="Peso in kg"
                       onfocus="this.select()"
-                      onchange="setManualWeight('${ex.id}', ${idx}, this.value)"
+                      oninput="handleKgInput('${ex.id}', ${idx}, this.value, false)"
+                      onchange="handleKgInput('${ex.id}', ${idx}, this.value, true)"
                     />
                     <span>kg</span>
                   </div>
@@ -2348,6 +2512,30 @@
         });
       });
       return Object.values(grouped);
+    }
+
+    function deleteSessionEntry(idx, event) {
+      event.stopPropagation();
+      if (!confirm("Vuoi rimuovere questa seduta dal diario?")) return;
+      if (Array.isArray(state.sessions) && state.sessions[idx]) {
+        state.sessions.splice(idx, 1);
+        if (expandedSessionIdx >= state.sessions.length) expandedSessionIdx = 0;
+        saveState();
+        renderHistoryTab();
+        showToast("Seduta rimossa dal diario");
+      }
+    }
+
+    function deleteExerciseHistoryLog(exId, logIdx) {
+      if (!confirm("Vuoi eliminare questa voce dallo storico dell'esercizio?")) return;
+      const logs = state.history[exId];
+      if (logs && logs[logIdx]) {
+        logs.splice(logIdx, 1);
+        saveState();
+        openHistoryModal(exId);
+        renderAll();
+        showToast("Voce eliminata");
+      }
     }
 
     function setPrFilter(val) {
@@ -2549,6 +2737,7 @@
       if (sessions.length === 0) {
         logList.innerHTML = `<p style="color:var(--text-sec); font-size:13px; margin:0;">Nessuna seduta ancora registrata. Completa le serie in Allenamento e premi "Chiudi Seduta".</p>`;
       } else {
+        const hasExplicitSessions = Array.isArray(state.sessions) && state.sessions.length > 0;
         sessions.forEach((sess, idx) => {
           const isOpen = expandedSessionIdx === idx;
           const card = document.createElement("div");
@@ -2560,6 +2749,10 @@
 
           const prBadge = sess.prsCount > 0
             ? `<span class="badge badge-pr">🏆 ${sess.prsCount} PR</span>`
+            : "";
+
+          const delBtn = hasExplicitSessions
+            ? `<button class="mini-act-btn del" onclick="deleteSessionEntry(${idx}, event)">✕</button>`
             : "";
 
           const detailsHtml = isOpen
@@ -2581,6 +2774,7 @@
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
                 ${prBadge}
+                ${delBtn}
                 <span style="color:var(--text-ter); font-size:14px;">${isOpen ? "▾" : "›"}</span>
               </div>
             </div>
@@ -2635,16 +2829,77 @@
         const row = document.createElement("div");
         row.className = "manage-ex-row";
         row.innerHTML = `
-          <div>
-            <strong>${ex.name}</strong>
+          <div style="min-width:0;">
+            <strong style="display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${ex.name}</strong>
             <div style="font-size:11.5px; color:var(--text-sec);">
               ${ex.mode === "topset" ? "Top Set + Back-off" : `${ex.sets}×${ex.targetReps}`} · Rec ${ex.restLabel}
             </div>
           </div>
-          <button onclick="removeExercise(${idx})">Elimina</button>
+          <div class="manage-ex-actions">
+            <button class="mini-act-btn" onclick="moveExercise(${idx}, -1)" ${idx === 0 ? "disabled" : ""} style="${idx === 0 ? "opacity:0.35;" : ""}">↑</button>
+            <button class="mini-act-btn" onclick="moveExercise(${idx}, 1)" ${idx === day.exercises.length - 1 ? "disabled" : ""} style="${idx === day.exercises.length - 1 ? "opacity:0.35;" : ""}">↓</button>
+            <button class="mini-act-btn edit" onclick="openEditExerciseModal(${idx})">Modifica</button>
+            <button class="mini-act-btn del" onclick="removeExercise(${idx})">✕</button>
+          </div>
         `;
         list.appendChild(row);
       });
+
+      renderPresets();
+    }
+
+    function moveExercise(idx, dir) {
+      const day = state.program[state.selectedDay];
+      const target = idx + dir;
+      if (target < 0 || target >= day.exercises.length) return;
+      const temp = day.exercises[idx];
+      day.exercises[idx] = day.exercises[target];
+      day.exercises[target] = temp;
+      saveState();
+      renderSettings();
+      if (activeTab === "workout") renderWorkout();
+    }
+
+    function openEditExerciseModal(idx) {
+      const day = state.program[state.selectedDay];
+      const ex = day.exercises[idx];
+      if (!ex) return;
+
+      document.getElementById("editExIdx").value = idx;
+      document.getElementById("editExName").value = ex.name || "";
+      document.getElementById("editExMode").value = ex.mode || "std";
+      document.getElementById("editExSets").value = ex.sets || 2;
+      document.getElementById("editExReps").value = ex.targetReps || "10-12";
+      document.getElementById("editExRest").value = ex.restSec || 90;
+      document.getElementById("editExNote").value = ex.note || "";
+      document.getElementById("editExModal").classList.add("open");
+    }
+
+    function saveEditedExercise() {
+      const idx = parseInt(document.getElementById("editExIdx").value, 10);
+      const day = state.program[state.selectedDay];
+      const ex = day.exercises[idx];
+      if (!ex) return;
+
+      const name = document.getElementById("editExName").value.trim();
+      if (!name) {
+        showToast("Il nome non può essere vuoto");
+        return;
+      }
+
+      ex.name = name;
+      ex.mode = document.getElementById("editExMode").value;
+      ex.sets = Math.max(1, Math.min(6, parseInt(document.getElementById("editExSets").value, 10) || 2));
+      ex.targetReps = document.getElementById("editExReps").value.trim() || "10-12";
+      ex.restSec = Math.max(15, parseInt(document.getElementById("editExRest").value, 10) || 90);
+      ex.restLabel = formatRestLabel(ex.restSec);
+      ex.note = document.getElementById("editExNote").value.trim();
+
+      ensureDraftForExercise(ex);
+      saveState();
+      document.getElementById("editExModal").classList.remove("open");
+      renderAll();
+      showToast("Esercizio aggiornato");
     }
 
     function addExercise() {
@@ -2659,10 +2914,6 @@
       const restSec = parseInt(document.getElementById("newExRest").value, 10) || 90;
       const note = document.getElementById("newExNote").value.trim();
 
-      const mins = Math.floor(restSec / 60);
-      const secs = restSec % 60;
-      const restLabel = secs > 0 ? `${mins}'${secs}"` : `${mins}'`;
-
       const newEx = {
         id: "ex_custom_" + Date.now(),
         name,
@@ -2672,7 +2923,7 @@
         backoffDrop: 0.135,
         backoffTarget: "9-12",
         restSec,
-        restLabel,
+        restLabel: formatRestLabel(restSec),
         note,
         defaultKg: 20,
         defaultReps: 10
@@ -2693,6 +2944,74 @@
       saveState();
       renderAll();
       showToast("Esercizio rimosso");
+    }
+
+    function renderPresets() {
+      const wrap = document.getElementById("presetList");
+      wrap.innerHTML = "";
+      const presets = Array.isArray(state.presets) ? state.presets : [];
+
+      if (presets.length === 0) {
+        wrap.innerHTML = `<p style="color:var(--text-sec); font-size:12.5px; margin:0;">Nessuna scheda salvata nel memorial. Scrivi un nome e premi "Salva Scheda".</p>`;
+        return;
+      }
+
+      presets.forEach((p, idx) => {
+        const totalEx = (p.program || []).reduce((acc, d) => acc + (d.exercises ? d.exercises.length : 0), 0);
+        const row = document.createElement("div");
+        row.className = "preset-row";
+        row.innerHTML = `
+          <div>
+            <strong style="font-size:14px; display:block;">${p.name}</strong>
+            <span style="font-size:11.5px; color:var(--text-sec);">${p.savedAt || ""} · ${totalEx} esercizi</span>
+          </div>
+          <div class="preset-actions">
+            <button class="mini-act-btn edit" onclick="loadPreset(${idx})">Carica</button>
+            <button class="mini-act-btn del" onclick="deletePreset(${idx})">✕</button>
+          </div>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    function savePreset() {
+      const input = document.getElementById("presetNameInput");
+      const name = input.value.trim();
+      if (!name) {
+        showToast("Dai un nome alla scheda da salvare");
+        return;
+      }
+      if (!Array.isArray(state.presets)) state.presets = [];
+      const dateStr = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "short" });
+      state.presets.unshift({
+        id: "preset_" + Date.now(),
+        name,
+        savedAt: dateStr,
+        program: JSON.parse(JSON.stringify(state.program))
+      });
+      input.value = "";
+      saveState();
+      renderPresets();
+      showToast(`Scheda "${name}" salvata nel memorial`);
+    }
+
+    function loadPreset(idx) {
+      const p = state.presets && state.presets[idx];
+      if (!p || !Array.isArray(p.program)) return;
+      if (!confirm(`Vuoi caricare la scheda "${p.name}"? Lo storico resterà salvo.`)) return;
+      state.program = JSON.parse(JSON.stringify(p.program));
+      state.draft = {};
+      saveState();
+      selectDay(0);
+      showToast(`Caricata "${p.name}"`);
+    }
+
+    function deletePreset(idx) {
+      if (!confirm("Vuoi eliminare questa scheda dal memorial?")) return;
+      state.presets.splice(idx, 1);
+      saveState();
+      renderPresets();
+      showToast("Scheda rimossa dal memorial");
     }
 
     function openHistoryModal(exId) {
@@ -2759,7 +3078,7 @@
           trendEl.innerHTML = `<div class="trend-bars">${barsHtml}</div>`;
         }
 
-        logs.forEach(entry => {
+        logs.forEach((entry, logIdx) => {
           const summary = entry.sets.map(s => `${s.label}: <strong>${s.kg} kg × ${s.reps}</strong>`).join(" · ");
           const vol = Math.round(entry.sets.reduce((acc, s) => acc + (Number(s.kg) || 0) * (Number(s.reps) || 0), 0));
           const item = document.createElement("div");
@@ -2769,7 +3088,10 @@
               <div style="font-size:11.5px; color:var(--text-sec); margin-bottom:3px;">${entry.date}</div>
               <div>${summary}</div>
             </div>
-            <span class="hist-vol">${vol} kg</span>
+            <div class="hist-right">
+              <span class="hist-vol">${vol} kg</span>
+              <button class="mini-act-btn del" onclick="deleteExerciseHistoryLog('${exId}', ${logIdx})">✕</button>
+            </div>
           `;
           list.appendChild(item);
         });
@@ -2899,6 +3221,7 @@
           const parsed = JSON.parse(e.target.result);
           if (parsed && Array.isArray(parsed.program)) {
             if (!Array.isArray(parsed.sessions)) parsed.sessions = [];
+            if (!Array.isArray(parsed.presets)) parsed.presets = [];
             state = parsed;
             saveState();
             selectDay(state.selectedDay || 0);
