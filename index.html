@@ -10,27 +10,27 @@
   <title>SetFlow</title>
   <style>
     :root {
-      --bg: #000000;
-      --surface: #141416;
-      --surface-2: #1E1E22;
-      --surface-3: #2A2A30;
-      --border: rgba(255, 255, 255, 0.07);
-      --text: #F5F5F7;
-      --text-sec: #8E8E93;
-      --text-ter: #5C5C62;
-      --accent: #0A84FF;
-      --accent-soft: rgba(10, 132, 255, 0.14);
-      --green: #30D158;
-      --green-soft: rgba(48, 209, 88, 0.14);
-      --orange: #FF9F0A;
-      --orange-soft: rgba(255, 159, 10, 0.14);
-      --pink: #FF375F;
-      --pink-soft: rgba(255, 55, 95, 0.14);
-      --gold: #FFD60A;
-      --gold-soft: rgba(255, 214, 10, 0.15);
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      --bg: #0B0D10;
+      --surface: #13171D;
+      --surface-2: #1B2028;
+      --surface-3: #252C37;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #F4F6F9;
+      --text-sec: #8D96A5;
+      --text-ter: #596270;
+      --accent: #C8F558;
+      --accent-soft: rgba(200, 245, 88, 0.14);
+      --green: #4ADE80;
+      --green-soft: rgba(74, 222, 128, 0.14);
+      --orange: #FBBF24;
+      --orange-soft: rgba(251, 191, 36, 0.14);
+      --pink: #F43F5E;
+      --pink-soft: rgba(244, 63, 94, 0.14);
+      --gold: #FACC15;
+      --gold-soft: rgba(250, 204, 21, 0.15);
+      --radius-lg: 20px;
+      --radius-md: 13px;
+      --radius-sm: 9px;
       --safe-top: env(safe-area-inset-top, 16px);
       --safe-bottom: env(safe-area-inset-bottom, 16px);
     }
@@ -1200,6 +1200,27 @@
 
     .hidden {
       display: none !important;
+    }
+    .btn-finish, .ios-btn.primary, .filter-chip.active {
+      color: #0B0D10;
+    }
+    .ex-card {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .header, .tab-bar {
+      background: rgba(11, 13, 16, 0.85);
+    }
+    .btn-start {
+      border: 1px solid rgba(200, 245, 88, 0.35);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
     }
   </style>
 </head>
